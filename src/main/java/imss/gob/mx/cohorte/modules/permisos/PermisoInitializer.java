@@ -213,6 +213,7 @@ public class PermisoInitializer {
             // Aparte del de emitir: emitir saca el documento de un participante, exportar
             // baja los datos de toda la cohorte en un archivo que sale del sistema.
             new String[]{"REPORTES_EXPORTAR", "REPORTES", "Descargar datos de participantes en archivo"},
+            new String[]{"REPORTES_ENVIAR", "REPORTES", "Enviar reportes por correo a multiples participantes"},
 
             new String[]{"SOMATOMETRIA_VER", "SOMATOMETRIA", "Ver datos somatometricos"},
             new String[]{"SOMATOMETRIA_CREAR", "SOMATOMETRIA", "Crear registros somatometricos"},

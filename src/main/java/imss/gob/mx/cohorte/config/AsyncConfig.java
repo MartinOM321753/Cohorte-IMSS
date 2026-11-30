@@ -76,6 +76,17 @@ public class AsyncConfig {
      * Separado del de notificaciones para que la carga de auditoría no interfiera
      * con el envío de correos ni con el hilo HTTP principal.
      */
+    @Bean(name = "envioReportesExecutor")
+    public Executor envioReportesExecutor() {
+        ThreadPoolTaskExecutor exec = new ThreadPoolTaskExecutor();
+        exec.setCorePoolSize(1);
+        exec.setMaxPoolSize(2);
+        exec.setQueueCapacity(10);
+        exec.setThreadNamePrefix("envio-rep-");
+        exec.initialize();
+        return exec;
+    }
+
     @Bean(name = "auditExecutor")
     public Executor auditExecutor() {
         ThreadPoolTaskExecutor exec = new ThreadPoolTaskExecutor();
