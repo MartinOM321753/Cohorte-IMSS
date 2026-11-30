@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reportes - Cohorte de Trabajadores de la Salud</title>
+</head>
+<body style="margin:0;padding:0;background:#f4f6f8;font-family:'Segoe UI',Arial,sans-serif;">
+
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f8;padding:32px 0;">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0"
+               style="background:#ffffff;overflow:hidden;border:1px solid #d1d5db;">
+
+          <!-- Cabecera -->
+          <tr>
+            <td style="border-bottom:3px solid #1e4e3a;padding:24px 32px;">
+              <p style="margin:0 0 4px;font-size:12px;letter-spacing:2px;color:#6b7280;text-transform:uppercase;">
+                Estudio de cohorte
+              </p>
+              <h1 style="margin:0 0 2px;font-size:20px;font-weight:600;color:#0e2a20;">
+                Cohorte de Trabajadores de la Salud
+              </h1>
+            </td>
+          </tr>
+
+          <!-- Cuerpo -->
+          <tr>
+            <td style="padding:28px 32px;">
+              <p style="margin:0 0 16px;font-size:12px;letter-spacing:1.5px;color:#1e4e3a;text-transform:uppercase;font-weight:600;border-bottom:1px solid #d9e4dd;padding-bottom:8px;">
+                Env&iacute;o de reportes
+              </p>
+
+              <p style="margin:0 0 16px;font-size:14px;color:#374151;line-height:1.6;">
+                Estimado/a <strong th:text="${nombre}">Nombre Apellido</strong>,
+              </p>
+
+              <p style="margin:0 0 20px;font-size:14px;color:#4b5563;line-height:1.6;">
+                Se adjuntan los siguientes reportes generados para usted:
+              </p>
+
+              <!-- Lista de reportes -->
+              <table width="100%" cellpadding="0" cellspacing="0"
+                     style="border-collapse:collapse;font-size:14px;margin-bottom:20px;">
+                <tr th:each="reporte : ${reportes}" style="border-bottom:1px solid #d9e4dd;">
+                  <td style="padding:8px 12px;color:#0e2a20;">
+                    <span style="color:#1e4e3a;font-weight:500;">&#128196;</span>
+                    <span th:text="${reporte}">Nombre del reporte</span>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Lista de documentos adjuntos -->
+              <table th:if="${documentos != null and !documentos.isEmpty()}" width="100%" cellpadding="0" cellspacing="0"
+                     style="border-collapse:collapse;font-size:14px;margin-bottom:20px;">
+                <tr>
+                  <td style="padding:0 0 8px;font-size:13px;color:#4b5563;">Documentos adjuntos:</td>
+                </tr>
+                <tr th:each="doc : ${documentos}" style="border-bottom:1px solid #d9e4dd;">
+                  <td style="padding:6px 12px;color:#0e2a20;">
+                    <span style="color:#1e4e3a;font-weight:500;">&#128206;</span>
+                    <span th:text="${doc}">Estudio: Hemograma (archivo.pdf)</span>
+                  </td>
+                </tr>
+              </table>
+
+              <p th:if="${cantidadAdjuntos > 0}" style="margin:0 0 16px;font-size:13px;color:#6b7280;">
+                Total de archivos adjuntos:
+                <strong style="color:#374151;" th:text="${cantidadAdjuntos}">3</strong>
+              </p>
+
+              <!-- Mensaje personalizado -->
+              <div th:if="${mensaje != null and !#strings.isEmpty(mensaje)}"
+                   style="background:#ecf2ee;border-left:3px solid #1e4e3a;padding:12px 16px;font-size:13px;color:#1c4938;margin-bottom:20px;white-space:pre-line;">
+                <strong style="color:#0e2a20;">Mensaje:</strong><br/>
+                <span th:text="${mensaje}">Mensaje personalizado del remitente</span>
+              </div>
+
+              <p style="margin:0;font-size:13px;color:#6b7280;line-height:1.6;">
+                Si tiene dudas sobre los documentos adjuntos, por favor comun&iacute;quese
+                con el personal de la unidad.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Pie -->
+          <tr>
+            <td style="border-top:1px solid #d9e4dd;padding:16px 32px;background:#ecf2ee;">
+              <p style="margin:0;font-size:12px;color:#566059;line-height:1.5;">
+                Este es un mensaje autom&aacute;tico generado por el sistema de la
+                Cohorte de Trabajadores de la Salud.<br>
+                Por favor no responda a este correo.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
