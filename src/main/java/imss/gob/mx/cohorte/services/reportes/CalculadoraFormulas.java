@@ -134,11 +134,12 @@ public class CalculadoraFormulas {
         if (min.presente() && max.presente()) {
             return min.texto(decimales) + " – " + max.texto(decimales);
         }
-        // Con palabras y no con «≤» / «≥»: el PDF sale con las fuentes base mientras no
-        // se empaque DejaVu, y esos dos símbolos no existen en ellas, así que el motor
-        // los sustituía por «#» («# 495.476 m»). Los dos extremos son inclusivos.
-        if (max.presente()) return "hasta " + max.texto(decimales);
-        if (min.presente()) return "desde " + min.texto(decimales);
+        // El número solo, sin «≤» / «≥» ni palabras: el PDF sale con las fuentes base
+        // mientras no se empaque DejaVu, y esos símbolos no existen en ellas, así que el
+        // motor los sustituía por «#» («# 495.476 m»). Quien arma el reporte pone el
+        // contexto en la celda o en el encabezado de la columna.
+        if (max.presente()) return max.texto(decimales);
+        if (min.presente()) return min.texto(decimales);
         return "";
     }
 
