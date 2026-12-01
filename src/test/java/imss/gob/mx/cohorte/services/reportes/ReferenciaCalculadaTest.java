@@ -144,17 +144,17 @@ class ReferenciaCalculadaTest {
     }
 
     @Test
-    @DisplayName("con un solo límite se escribe con palabras: «hasta» y «desde»")
+    @DisplayName("con un solo límite se escribe el número solo")
     void unSoloLimite() {
         ContextoReporte ctx = contextoConPeso(60);
 
         FormulaReporte soloTecho = pesoDeseable();
         soloTecho.setExpresionMinimo(null);
-        assertThat(calculadora.textoReferencia(soloTecho, ctx, datosDe(ctx))).isEqualTo("hasta 67.79");
+        assertThat(calculadora.textoReferencia(soloTecho, ctx, datosDe(ctx))).isEqualTo("67.79");
 
         FormulaReporte soloPiso = pesoDeseable();
         soloPiso.setExpresionMaximo(null);
-        assertThat(calculadora.textoReferencia(soloPiso, ctx, datosDe(ctx))).isEqualTo("desde 50.37");
+        assertThat(calculadora.textoReferencia(soloPiso, ctx, datosDe(ctx))).isEqualTo("50.37");
     }
 
     // ── La clasificación ─────────────────────────────────────────────────────
