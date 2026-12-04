@@ -4,6 +4,7 @@ package imss.gob.mx.cohorte.modules.estudios;
 import imss.gob.mx.cohorte.modules.estudios.adjuntos.EstudioAdjunto;
 import imss.gob.mx.cohorte.modules.estudios.resultados.ResultadoEstudio;
 import imss.gob.mx.cohorte.modules.estudios.tipos.TipoEstudio;
+import imss.gob.mx.cohorte.modules.fase.Fase;
 import imss.gob.mx.cohorte.modules.institucion.Institucion;
 import imss.gob.mx.cohorte.modules.paciente.Paciente;
 import imss.gob.mx.cohorte.modules.usuarios.user.BeanUser;
@@ -46,6 +47,11 @@ public class EstudioMedico {
     @ManyToOne(optional = false)
     @JoinColumn(name = "id_institucion", nullable = false)
     private Institucion institucion;
+
+    /** Fase en la que se registró el estudio (fase activa en ese momento). */
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_fase", nullable = false)
+    private Fase fase;
 
     @OneToMany(mappedBy = "estudio", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @OrderBy("grupoCodigo ASC, ordenResultado ASC, id ASC")

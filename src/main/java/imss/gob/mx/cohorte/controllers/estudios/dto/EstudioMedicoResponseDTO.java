@@ -2,6 +2,7 @@ package imss.gob.mx.cohorte.controllers.estudios.dto;
 
 import imss.gob.mx.cohorte.controllers.DTO.PacienteResumenDTO;
 import imss.gob.mx.cohorte.controllers.DTO.UsuarioResumenDTO;
+import imss.gob.mx.cohorte.controllers.fase.dto.FaseResumenDTO;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -26,4 +27,5 @@ public class EstudioMedicoResponseDTO {
     private List<ResultadoEstudioResponseDTO> resultados;
     private String institucionUuid;
     private String institucionNombre;
+    private FaseResumenDTO fase;
 }

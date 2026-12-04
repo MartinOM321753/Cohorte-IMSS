@@ -5,6 +5,7 @@ import imss.gob.mx.cohorte.services.pacientes.ParticipanteAccesoService;
 import imss.gob.mx.cohorte.modules.estudios.EstudioMedico;
 import imss.gob.mx.cohorte.modules.estudios.EstudioMedicoRepository;
 import imss.gob.mx.cohorte.security.institucion.InstitucionContextService;
+import imss.gob.mx.cohorte.services.fase.FaseService;
 import imss.gob.mx.cohorte.utils.Exceptions.exceptions.ObjNotFoundException;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -21,6 +22,7 @@ public class EstudioService {
     private final EstudioMedicoRepository estudioMedicoRepository;
     private final ParticipanteAccesoService participanteAccesoService;
     private final InstitucionContextService institucionContextService;
+    private final FaseService faseService;
 
     @Transactional(readOnly = true)
     public EstudioMedico getOne(Long id) {
@@ -73,6 +75,9 @@ public class EstudioService {
             estudioMedico.setFechaRegistro(LocalDateTime.now());
         }
         estudioMedico.setInstitucion(institucionContextService.getInstitucionActual());
+        if (estudioMedico.getFase() == null) {
+            estudioMedico.setFase(faseService.getActiva());
+        }
         return estudioMedicoRepository.save(estudioMedico);
     }
 
