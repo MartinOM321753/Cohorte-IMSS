@@ -1,5 +1,6 @@
 package imss.gob.mx.cohorte.controllers.almacenamiento.dto;
 
+import imss.gob.mx.cohorte.controllers.fase.dto.FaseMapper;
 import imss.gob.mx.cohorte.modules.almacenamiento.muestra.tipo.TipoMuestra;
 import imss.gob.mx.cohorte.modules.almacenamiento.protocolo.AccionTubo;
 import imss.gob.mx.cohorte.modules.almacenamiento.protocolo.Protocolo;
@@ -78,6 +79,7 @@ public class ProtocoloMapper {
                 .idTipoOrigen(origen != null ? origen.getId() : null)
                 .nombreTipoOrigen(origen != null ? origen.getNombre() : null)
                 .tubos(tubosDTO)
+                .fase(FaseMapper.toResumenDTO(p.getFase()))
                 .build();
     }
 

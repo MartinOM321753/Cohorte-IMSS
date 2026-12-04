@@ -20,4 +20,11 @@ public class ProtocoloRequestDTO {
     /** Tipo de muestra que se recolecta y procesa (el origen). */
     @NotNull(message = "El tipo de muestra origen es obligatorio")
     private Long idTipoOrigen;
+
+    /**
+     * Fase a la que pertenece el protocolo. Opcional: si se omite se usa la
+     * fase activa. Se permite elegir una fase anterior para crear protocolos
+     * destinados a cargar muestras históricas.
+     */
+    private Long idFase;
 }

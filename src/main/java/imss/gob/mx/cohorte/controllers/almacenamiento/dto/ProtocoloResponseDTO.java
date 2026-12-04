@@ -1,5 +1,6 @@
 package imss.gob.mx.cohorte.controllers.almacenamiento.dto;
 
+import imss.gob.mx.cohorte.controllers.fase.dto.FaseResumenDTO;
 import lombok.*;
 
 import java.util.List;
@@ -16,4 +17,5 @@ public class ProtocoloResponseDTO {
     private Long idTipoOrigen;
     private String nombreTipoOrigen;
     private List<TuboProtocoloResponseDTO> tubos;
+    private FaseResumenDTO fase;
 }

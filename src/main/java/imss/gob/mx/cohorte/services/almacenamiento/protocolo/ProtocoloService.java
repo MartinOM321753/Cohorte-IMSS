@@ -7,8 +7,10 @@ import imss.gob.mx.cohorte.modules.almacenamiento.protocolo.Protocolo;
 import imss.gob.mx.cohorte.modules.almacenamiento.protocolo.ProtocoloRepository;
 import imss.gob.mx.cohorte.modules.almacenamiento.protocolo.TuboProtocolo;
 import imss.gob.mx.cohorte.modules.almacenamiento.protocolo.TuboProtocoloRepository;
+import imss.gob.mx.cohorte.modules.fase.Fase;
 import imss.gob.mx.cohorte.modules.institucion.Institucion;
 import imss.gob.mx.cohorte.security.institucion.InstitucionContextService;
+import imss.gob.mx.cohorte.services.fase.FaseService;
 import imss.gob.mx.cohorte.utils.Exceptions.exceptions.ObjConflictException;
 import imss.gob.mx.cohorte.utils.Exceptions.exceptions.ObjNotFoundException;
 import imss.gob.mx.cohorte.utils.Exceptions.exceptions.ValidationException;
@@ -35,6 +37,7 @@ public class ProtocoloService {
     private final TipoMuestraRepository tipoMuestraRepository;
     private final InstitucionContextService institucionContextService;
     private final imss.gob.mx.cohorte.modules.institucion.InstitucionRepository institucionRepository;
+    private final FaseService faseService;
 
     private Long myInstId() {
         return institucionContextService.getIdInstitucionActual();
@@ -62,6 +65,11 @@ public class ProtocoloService {
 
     @Transactional
     public Protocolo create(Protocolo protocolo, Long idTipoOrigen) {
+        return create(protocolo, idTipoOrigen, null);
+    }
+
+    @Transactional
+    public Protocolo create(Protocolo protocolo, Long idTipoOrigen, Long idFase) {
         Long idInst = myInstId();
         protocoloRepository.findByNombreIgnoreCaseAndInstitucion_Id(protocolo.getNombre(), idInst).ifPresent(p -> {
             throw new ObjConflictException("Ya existe un protocolo con ese nombre");
@@ -69,6 +77,10 @@ public class ProtocoloService {
         Institucion inst = institucionContextService.getInstitucionActual();
         protocolo.setInstitucion(inst);
         protocolo.setTipoOrigen(resolverTipo(idTipoOrigen, "origen"));
+        // La fase puede venir especificada (para protocolos destinados a cargar
+        // histórico de fases anteriores); si no, se sella con la fase activa.
+        Fase fase = idFase != null ? faseService.getById(idFase) : faseService.getActiva();
+        protocolo.setFase(fase);
         return protocoloRepository.save(protocolo);
     }
 

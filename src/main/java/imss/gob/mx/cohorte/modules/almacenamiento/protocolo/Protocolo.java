@@ -1,6 +1,7 @@
 package imss.gob.mx.cohorte.modules.almacenamiento.protocolo;
 
 import imss.gob.mx.cohorte.modules.almacenamiento.muestra.tipo.TipoMuestra;
+import imss.gob.mx.cohorte.modules.fase.Fase;
 import imss.gob.mx.cohorte.modules.institucion.Institucion;
 import jakarta.persistence.*;
 import lombok.*;
@@ -56,6 +57,15 @@ public class Protocolo {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_institucion", nullable = false)
     private Institucion institucion;
+
+    /**
+     * Fase a la que pertenece este protocolo. Permite crear protocolos para
+     * cargar muestras históricas de una fase anterior (p. ej. una copia del
+     * protocolo F3 que solo se use al importar). NOT NULL tras la migración.
+     */
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_fase", nullable = false)
+    private Fase fase;
 
     @OneToMany(mappedBy = "protocolo", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     @OrderBy("orden ASC")

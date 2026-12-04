@@ -41,6 +41,11 @@ public class ProtocoloApplicationService {
     }
 
     @Transactional
+    public Protocolo create(Protocolo protocolo, Long idTipoOrigen, Long idFase) {
+        return protocoloService.create(protocolo, idTipoOrigen, idFase);
+    }
+
+    @Transactional
     public Protocolo update(Long id, Protocolo datos, Long idTipoOrigen) {
         return protocoloService.update(id, datos, idTipoOrigen);
     }
