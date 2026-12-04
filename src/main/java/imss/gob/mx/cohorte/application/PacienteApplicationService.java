@@ -17,6 +17,7 @@ import imss.gob.mx.cohorte.services.auth.PasswordResetService;
 import imss.gob.mx.cohorte.services.pacientes.ImportacionParticipantesAsyncService;
 import imss.gob.mx.cohorte.services.pacientes.ReasignacionRangoAsyncService;
 import org.springframework.core.task.TaskRejectedException;
+import imss.gob.mx.cohorte.services.fase.FaseService;
 import imss.gob.mx.cohorte.services.institucion.InstitucionJerarquiaService;
 import imss.gob.mx.cohorte.services.institucion.InstitucionRegistroService;
 import imss.gob.mx.cohorte.services.pacientes.PacienteService;
@@ -64,6 +65,7 @@ public class PacienteApplicationService {
     private final RoleRepository roleRepository;
     private final UsuarioRolRepository usuarioRolRepository;
     private final PasswordResetService passwordResetService;
+    private final FaseService faseService;
 
     @Transactional(readOnly = true)
     public List<Paciente> getAll() {
@@ -196,6 +198,10 @@ public class PacienteApplicationService {
         Institucion destino = institucionRegistroService.resolverInstitucionDestino(
                 institucionContextService.getIdInstitucionActual(), idInstitucionSolicitada);
         paciente.setInstitucion(destino);
+        // La fase de ingreso se sella con la fase activa del sistema en el
+        // momento del alta y no cambia después aunque el administrador avance
+        // la fase activa — un override manual es el único camino de cambio.
+        paciente.setFaseIngreso(faseService.getActiva());
         return pacienteService.cretePatient(paciente);
     }
 

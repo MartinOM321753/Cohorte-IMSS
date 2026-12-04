@@ -5,6 +5,7 @@ import imss.gob.mx.cohorte.modules.paciente.Paciente;
 import imss.gob.mx.cohorte.modules.paciente.PacienteRepository;
 import imss.gob.mx.cohorte.modules.persona.Persona;
 import imss.gob.mx.cohorte.modules.persona.PersonaRepository;
+import imss.gob.mx.cohorte.services.fase.FaseService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
@@ -24,6 +25,7 @@ public class PacienteImportRowService {
     private final PacienteRepository pacienteRepository;
     private final PersonaRepository personaRepository;
     private final FolioGeneratorService folioGeneratorService;
+    private final FaseService faseService;
 
     public enum Estado { EXITOSO, DUPLICADO, ERROR, ADVERTENCIA }
 
@@ -117,6 +119,9 @@ public class PacienteImportRowService {
         paciente.setFolio(folio);
         paciente.setPersona(persona);
         paciente.setInstitucion(institucion);
+        // La importación CSV ingresa participantes nuevos — se marcan en la fase
+        // activa del sistema. El importador de histórico es un flujo distinto.
+        paciente.setFaseIngreso(faseService.getActiva());
         paciente.setActivo(activo);
         paciente.setFechaRegistro(LocalDateTime.now());
         paciente.setFechaActualizacion(LocalDateTime.now());

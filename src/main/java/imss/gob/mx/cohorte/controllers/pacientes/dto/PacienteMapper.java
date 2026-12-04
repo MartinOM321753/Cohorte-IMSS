@@ -2,6 +2,7 @@ package imss.gob.mx.cohorte.controllers.pacientes.dto;
 
 import imss.gob.mx.cohorte.controllers.DTO.PacienteResumenDTO;
 import imss.gob.mx.cohorte.controllers.DTO.PersonaResponseDTO;
+import imss.gob.mx.cohorte.controllers.fase.dto.FaseMapper;
 import imss.gob.mx.cohorte.controllers.reclutamiento.dto.ReclutamientoParticipanteMapper;
 import imss.gob.mx.cohorte.modules.paciente.Paciente;
 import imss.gob.mx.cohorte.modules.persona.Persona;
@@ -83,6 +84,7 @@ public class PacienteMapper {
             .institucionNombre(instNombre)
             .propiaInstitucion(propia)
             .tieneAcceso(tieneAcceso)
+            .faseIngreso(FaseMapper.toResumenDTO(p.getFaseIngreso()))
             .build();
     }
 

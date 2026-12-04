@@ -1,6 +1,7 @@
 package imss.gob.mx.cohorte.controllers.pacientes.dto;
 
 import imss.gob.mx.cohorte.controllers.DTO.PersonaResponseDTO;
+import imss.gob.mx.cohorte.controllers.fase.dto.FaseResumenDTO;
 import imss.gob.mx.cohorte.controllers.reclutamiento.dto.ReclutamientoParticipanteResponseDTO;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -35,4 +36,7 @@ public class PacienteResponseDTO {
      */
     private Boolean soloConsulta;
     private Boolean tieneAcceso;
+
+    /** Fase en la que ingresó el participante (inmutable salvo override). */
+    private FaseResumenDTO faseIngreso;
 }
