@@ -9,6 +9,7 @@ import imss.gob.mx.cohorte.modules.examenes.resultados.ResultadoExamenRepository
 import imss.gob.mx.cohorte.modules.paciente.Paciente;
 import imss.gob.mx.cohorte.modules.paciente.PacienteRepository;
 import imss.gob.mx.cohorte.security.institucion.InstitucionContextService;
+import imss.gob.mx.cohorte.services.fase.FaseService;
 import imss.gob.mx.cohorte.utils.Exceptions.exceptions.ObjNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -27,6 +28,7 @@ public class ResultadoExamenService {
     private final ResultadoExamenRepository resultadoExamenRepository;
     private final ParticipanteAccesoService participanteAccesoService;
     private final InstitucionContextService institucionContextService;
+    private final FaseService faseService;
 
     public List<ResultadoExamen> findAllByFolio(String folioPaciente) {
         return resultadoExamenRepository.findByPaciente_FolioAndPaciente_Institucion_IdIn(
@@ -86,6 +88,9 @@ public class ResultadoExamenService {
         resultadoExamen.setFechaRegistro(new Timestamp(System.currentTimeMillis()));
         if (resultadoExamen.getFechaResultado() == null) {
             resultadoExamen.setFechaResultado(LocalDateTime.now());
+        }
+        if (resultadoExamen.getFase() == null) {
+            resultadoExamen.setFase(faseService.getActiva());
         }
 
         return resultadoExamenRepository.save(resultadoExamen);

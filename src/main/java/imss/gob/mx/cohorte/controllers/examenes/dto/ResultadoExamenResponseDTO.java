@@ -2,6 +2,7 @@ package imss.gob.mx.cohorte.controllers.examenes.dto;
 
 import imss.gob.mx.cohorte.controllers.DTO.PacienteResumenDTO;
 import imss.gob.mx.cohorte.controllers.DTO.UsuarioResumenDTO;
+import imss.gob.mx.cohorte.controllers.fase.dto.FaseResumenDTO;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -22,4 +23,5 @@ public class ResultadoExamenResponseDTO {
     private UsuarioResumenDTO usuarioRegistro;
     private ExamenResponseDTO examen;
     private Boolean dentroDeRango;
+    private FaseResumenDTO fase;
 }

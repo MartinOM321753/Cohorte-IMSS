@@ -2,6 +2,7 @@ package imss.gob.mx.cohorte.modules.examenes.resultados;
 
 
 import imss.gob.mx.cohorte.modules.examenes.Examen;
+import imss.gob.mx.cohorte.modules.fase.Fase;
 import imss.gob.mx.cohorte.modules.institucion.Institucion;
 import imss.gob.mx.cohorte.modules.paciente.Paciente;
 import imss.gob.mx.cohorte.modules.usuarios.user.BeanUser;
@@ -58,6 +59,11 @@ public class ResultadoExamen {
     @JoinColumn(name = "id_institucion", nullable = false,
             columnDefinition = "BIGINT NOT NULL DEFAULT 1")
     private Institucion institucion;
+
+    /** Fase a la que pertenece el resultado (fase activa al capturar). */
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_fase", nullable = false)
+    private Fase fase;
 
 
 

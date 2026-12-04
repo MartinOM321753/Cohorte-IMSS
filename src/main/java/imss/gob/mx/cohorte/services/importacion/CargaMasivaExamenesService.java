@@ -59,6 +59,7 @@ public class CargaMasivaExamenesService {
     private final PacienteRepository pacienteRepository;
     private final ParticipanteAccesoService accesoService;
     private final InstitucionContextService institucionContextService;
+    private final imss.gob.mx.cohorte.services.fase.FaseService faseService;
 
     private static final DateTimeFormatter SALIDA = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm");
 
@@ -327,6 +328,9 @@ public class CargaMasivaExamenesService {
                 // La sede que captura, no la del participante: al atender entre
                 // sedes pueden ser distintas y el registro guarda quien lo hizo.
                 r.setInstitucion(institucionContextService.getInstitucionActual());
+                if (r.getFase() == null) {
+                    r.setFase(faseService.getActiva());
+                }
 
                 boolean eraNuevo = v.idResultadoExistente() == null;
                 ResultadoExamen guardado = resultadoExamenRepository.save(r);
