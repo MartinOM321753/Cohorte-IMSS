@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import imss.gob.mx.cohorte.modules.almacenamiento.caja.PosicionCaja;
 import imss.gob.mx.cohorte.modules.almacenamiento.muestra.tipo.TipoMuestra;
 import imss.gob.mx.cohorte.modules.almacenamiento.muestra.tipo.TuboMuestra;
+import imss.gob.mx.cohorte.modules.fase.Fase;
 import imss.gob.mx.cohorte.modules.institucion.Institucion;
 import imss.gob.mx.cohorte.modules.paciente.Paciente;
 import imss.gob.mx.cohorte.modules.usuarios.user.BeanUser;
@@ -106,6 +107,16 @@ public class Muestra {
     @Enumerated(EnumType.STRING)
     @Column(name = "estado_muestra", nullable = false, length = 20)
     private EstadoMuestra estadoMuestra = EstadoMuestra.SIN_POSICION;
+
+    /**
+     * Fase a la que pertenece la muestra. Se sella al crearla con la fase activa
+     * de ese momento; en la carga histórica se fija a la fase indicada por el
+     * importador. NOT NULL tras la migración 2026-12-04 (resto → F4).
+     */
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_fase", nullable = false)
+    @JsonIgnore
+    private Fase fase;
 
     // ── Campos Stream C — TipoMuestra (todos nullable para compat con registros previos) ──
 

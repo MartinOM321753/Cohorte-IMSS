@@ -2,6 +2,7 @@ package imss.gob.mx.cohorte.controllers.almacenamiento.dto;
 
 import imss.gob.mx.cohorte.controllers.DTO.PacienteResumenDTO;
 import imss.gob.mx.cohorte.controllers.DTO.UsuarioResumenDTO;
+import imss.gob.mx.cohorte.controllers.fase.dto.FaseResumenDTO;
 import imss.gob.mx.cohorte.modules.almacenamiento.muestra.EstadoMuestra;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -62,6 +63,9 @@ public class MuestraResponseDTO {
     /** ID de la institución que actualmente tiene la muestra. */
     private Long idInstitucionActual;
     private String nombreInstitucionActual;
+
+    /** Fase de la muestra (pastilla con código y nombre). */
+    private FaseResumenDTO fase;
 
     // ── Contabilidad de volumen ──────────────────────────────────────────────
 

@@ -20,9 +20,11 @@ import imss.gob.mx.cohorte.modules.paciente.Paciente;
 import imss.gob.mx.cohorte.modules.paciente.PacienteRepository;
 import imss.gob.mx.cohorte.modules.usuarios.user.BeanUser;
 import imss.gob.mx.cohorte.security.institucion.InstitucionContextService;
+import imss.gob.mx.cohorte.modules.fase.Fase;
 import imss.gob.mx.cohorte.services.almacenamiento.muestra.EtiquetaMuestra;
 import imss.gob.mx.cohorte.services.almacenamiento.muestra.PlanificadorAlicuotas;
 import imss.gob.mx.cohorte.services.almacenamiento.protocolo.ProtocoloService;
+import imss.gob.mx.cohorte.services.fase.FaseService;
 import imss.gob.mx.cohorte.services.almacenamiento.toma.TomaService;
 import imss.gob.mx.cohorte.services.almacenamiento.traslado.TrasladoMuestraService;
 import lombok.RequiredArgsConstructor;
@@ -52,6 +54,7 @@ public class CargaMasivaProtocoloService {
     private final InstitucionContextService institucionContextService;
     private final TomaService tomaService;
     private final TrasladoMuestraService trasladoMuestraService;
+    private final FaseService faseService;
 
     // ── API pública ──────────────────────────────────────────────────────────
 
@@ -277,6 +280,7 @@ public class CargaMasivaProtocoloService {
 
             // Crear TODOS los padres del protocolo
             Map<Integer, Muestra> padrePorOrden = new LinkedHashMap<>();
+            Fase faseActiva = faseService.getActiva();
             for (TuboProtocolo tubo : tubosActivos) {
                 int orden = tubo.getOrden() != null ? tubo.getOrden() : 1;
                 boolean esAlicuotar = tubo.getAccion() == AccionTubo.ALICUOTAR;
@@ -290,6 +294,7 @@ public class CargaMasivaProtocoloService {
                 padre.setUsuarioRecolecta(usuario);
                 padre.setInstitucion(inst);
                 padre.setInstitucionActual(inst);
+                padre.setFase(faseActiva);
                 padre.setTipoMuestra(protocolo.getTipoOrigen());
                 padre.setTuboProtocolo(tubo);
                 padre.setToma(toma);
@@ -358,6 +363,7 @@ public class CargaMasivaProtocoloService {
                     a.setUsuarioRecolecta(usuario);
                     a.setInstitucion(inst);
                     a.setInstitucionActual(inst);
+                    a.setFase(faseActiva);
                     a.setTipoMuestra(tubo.getTipoResultante());
                     a.setTuboProtocolo(tubo);
                     a.setToma(toma);

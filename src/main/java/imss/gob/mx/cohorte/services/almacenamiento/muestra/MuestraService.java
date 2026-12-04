@@ -14,12 +14,14 @@ import imss.gob.mx.cohorte.modules.almacenamiento.muestra.historial.TipoEventoMu
 import imss.gob.mx.cohorte.modules.almacenamiento.muestra.tipo.MuestraTipoInstitucionRepository;
 import imss.gob.mx.cohorte.modules.almacenamiento.traslado.TrasladoMuestraRepository;
 import imss.gob.mx.cohorte.modules.documentos.MuestraDocumentoRepository;
+import imss.gob.mx.cohorte.modules.fase.Fase;
 import imss.gob.mx.cohorte.modules.institucion.Institucion;
 import imss.gob.mx.cohorte.modules.paciente.Paciente;
 import imss.gob.mx.cohorte.modules.paciente.PacienteRepository;
 import imss.gob.mx.cohorte.modules.usuarios.user.BeanUser;
 import imss.gob.mx.cohorte.modules.usuarios.user.UserRepository;
 import imss.gob.mx.cohorte.modules.almacenamiento.caja.PosicionCajaRepository;
+import imss.gob.mx.cohorte.services.fase.FaseService;
 import imss.gob.mx.cohorte.security.institucion.InstitucionContextService;
 import imss.gob.mx.cohorte.utils.Exceptions.exceptions.ObjConflictException;
 import imss.gob.mx.cohorte.utils.Exceptions.exceptions.ObjNotFoundException;
@@ -51,6 +53,7 @@ public class MuestraService {
     private final TrasladoMuestraRepository trasladoMuestraRepository;
     private final HistorialCambioMuestraService historialCambioMuestraService;
     private final MaterializacionAlicuotaService materializacionService;
+    private final FaseService faseService;
 
     // ── Consultas ────────────────────────────────────────────────────────────
 
@@ -320,6 +323,12 @@ public class MuestraService {
         muestra.setFechaRegistro(Timestamp.valueOf(LocalDateTime.now()));
         muestra.setFechaActualizacion(null);
 
+        // La fase se sella al crear: si el flujo no mandó una específica (p. ej.
+        // importador histórico), se toma la fase activa del sistema.
+        if (muestra.getFase() == null) {
+            muestra.setFase(faseService.getActiva());
+        }
+
         return muestraRepository.save(muestra);
     }
 
@@ -341,6 +350,13 @@ public class MuestraService {
         // institucionActual = misma que la padre
         if (alicuota.getInstitucionActual() == null) {
             alicuota.setInstitucionActual(alicuota.getInstitucion());
+        }
+
+        // La alícuota hereda la fase de la muestra padre; si no viene seteada
+        // (flujos antiguos), cae a la fase activa.
+        if (alicuota.getFase() == null) {
+            Fase heredada = alicuota.getMuestraPadre() != null ? alicuota.getMuestraPadre().getFase() : null;
+            alicuota.setFase(heredada != null ? heredada : faseService.getActiva());
         }
 
         return muestraRepository.save(alicuota);

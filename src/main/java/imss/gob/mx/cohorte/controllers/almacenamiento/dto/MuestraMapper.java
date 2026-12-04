@@ -2,6 +2,7 @@ package imss.gob.mx.cohorte.controllers.almacenamiento.dto;
 
 import imss.gob.mx.cohorte.controllers.DTO.PacienteResumenDTO;
 import imss.gob.mx.cohorte.controllers.DTO.UsuarioResumenDTO;
+import imss.gob.mx.cohorte.controllers.fase.dto.FaseMapper;
 import imss.gob.mx.cohorte.controllers.pacientes.dto.PacienteMapper;
 import imss.gob.mx.cohorte.controllers.users.dto.UserMapper;
 import imss.gob.mx.cohorte.modules.almacenamiento.muestra.Muestra;
@@ -121,6 +122,7 @@ public class MuestraMapper {
             .nombreInstitucion(m.getInstitucion() != null ? m.getInstitucion().getNombre() : null)
             .idInstitucionActual(m.getInstitucionActual() != null ? m.getInstitucionActual().getId() : null)
             .nombreInstitucionActual(m.getInstitucionActual() != null ? m.getInstitucionActual().getNombre() : null)
+            .fase(FaseMapper.toResumenDTO(m.getFase()))
             // Contabilidad de volumen
             .valorComprometido(esAlicuota ? null : comprometido)
             .valorDisponible(esAlicuota ? m.getValor() : disponible)
