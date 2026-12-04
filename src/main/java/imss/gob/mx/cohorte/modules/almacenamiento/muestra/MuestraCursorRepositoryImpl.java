@@ -326,7 +326,10 @@ public class MuestraCursorRepositoryImpl implements MuestraCursorRepository {
                 + " AND m.estadoMuestra <> " + BAJA
                 + " AND m.estadoMuestra <> " + PRESTADA
                 + " AND m.fechaAgotamiento IS NULL"
-                + " AND " + sinTrasladoActivo + " THEN 1 ELSE 0 END)"
+                + " AND " + sinTrasladoActivo + " THEN 1 ELSE 0 END), "
+                // Todas las muestras del procedimiento comparten fase; MAX las
+                // mantiene en un solo renglón si un override divergiera alguna.
+                + "MAX(m.fase.id), MAX(m.fase.codigo), MAX(m.fase.nombre)"
                 + UNIONES_RESUMEN + w
                 + " GROUP BY pac.uuid, pac.folio, per.nombre, per.segundoNombre, "
                 + "per.apellidoPaterno, per.apellidoMaterno, pac.activo, "
