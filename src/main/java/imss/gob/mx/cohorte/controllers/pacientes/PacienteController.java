@@ -481,7 +481,7 @@ public class PacienteController {
         var reclutamiento = pacienteApplicationService.getReclutamiento(updated.getId());
         Long idInstActual = pacienteApplicationService.getIdInstitucionActual();
         return ResponseEntity.ok(new APIResponse(
-                updated.getActivo() ? "Participante activado" : "Participante desactivado",
+                Boolean.TRUE.equals(updated.getActivo()) ? "Participante activado" : "Participante desactivado",
                 PacienteMapper.toResponseDTO(updated, reclutamiento, idInstActual), false, HttpStatus.OK));
     }
 

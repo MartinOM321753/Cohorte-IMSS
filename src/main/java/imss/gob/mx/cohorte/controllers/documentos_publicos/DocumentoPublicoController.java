@@ -148,7 +148,7 @@ public class DocumentoPublicoController {
     @PatchMapping("/categorias/{id}/toggle")
     public ResponseEntity<APIResponse> toggleCategoria(@PathVariable Long id) {
         CategoriaDocumentoPublico cat = categoriaService.toggleActivo(id);
-        String msg = cat.getActivo() ? "Categoría activada" : "Categoría desactivada";
+        String msg = Boolean.TRUE.equals(cat.getActivo()) ? "Categoría activada" : "Categoría desactivada";
         return ResponseEntity.ok(new APIResponse(msg, cat, false, HttpStatus.OK));
     }
 
@@ -189,7 +189,7 @@ public class DocumentoPublicoController {
     @PatchMapping("/secciones/{id}/toggle")
     public ResponseEntity<APIResponse> toggleSeccion(@PathVariable Long id) {
         SeccionDocumentoPublico sec = seccionService.toggleActivo(id);
-        String msg = sec.getActivo() ? "Sección activada" : "Sección desactivada";
+        String msg = Boolean.TRUE.equals(sec.getActivo()) ? "Sección activada" : "Sección desactivada";
         return ResponseEntity.ok(new APIResponse(msg, sec, false, HttpStatus.OK));
     }
 }

@@ -114,7 +114,7 @@ public class UnidadMedidaController {
         @Parameter(description = "ID de la unidad", required = true)
         @PathVariable Long id) {
         UnidadMedida updated = service.toggleActivo(id);
-        String msg = updated.getActivo() ? "Unidad activada" : "Unidad desactivada";
+        String msg = Boolean.TRUE.equals(updated.getActivo()) ? "Unidad activada" : "Unidad desactivada";
         return ResponseEntity.ok(new APIResponse(msg, updated, false, HttpStatus.OK));
     }
 }

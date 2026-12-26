@@ -82,7 +82,7 @@ public class ProtocoloController {
     public ResponseEntity<APIResponse> toggle(
             @Parameter(description = "ID del protocolo") @PathVariable Long id) {
         Protocolo toggled = protocoloApplicationService.toggleActivo(id);
-        String mensaje = toggled.getActivo() ? "Protocolo activado" : "Protocolo desactivado";
+        String mensaje = Boolean.TRUE.equals(toggled.getActivo()) ? "Protocolo activado" : "Protocolo desactivado";
         return ResponseEntity.ok(new APIResponse(mensaje,
                 ProtocoloMapper.toResponseDTO(toggled), false, HttpStatus.OK));
     }

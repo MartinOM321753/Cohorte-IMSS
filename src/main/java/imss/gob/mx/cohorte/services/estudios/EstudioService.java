@@ -76,7 +76,7 @@ public class EstudioService {
         }
         estudioMedico.setInstitucion(institucionContextService.getInstitucionActual());
         if (estudioMedico.getFase() == null) {
-            estudioMedico.setFase(faseService.getActiva());
+            estudioMedico.setFase(faseService.getActivaOrNull());
         }
         return estudioMedicoRepository.save(estudioMedico);
     }

@@ -79,7 +79,7 @@ public class ProtocoloService {
         protocolo.setTipoOrigen(resolverTipo(idTipoOrigen, "origen"));
         // La fase puede venir especificada (para protocolos destinados a cargar
         // histórico de fases anteriores); si no, se sella con la fase activa.
-        Fase fase = idFase != null ? faseService.getById(idFase) : faseService.getActiva();
+        Fase fase = idFase != null ? faseService.getById(idFase) : faseService.getActivaOrNull();
         protocolo.setFase(fase);
         return protocoloRepository.save(protocolo);
     }

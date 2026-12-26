@@ -59,7 +59,7 @@ public class UserService {
     public BeanUser getByUUID(String idUser) {
         BeanUser findUser = userRepository.findByUUID(idUser)
                 .orElseThrow(() -> new ObjNotFoundException("No se encontro el usuario"));
-        if (!findUser.getActivo()) {
+        if (!Boolean.TRUE.equals(findUser.getActivo())) {
             throw new ObjNotFoundException("El usuario no esta activo");
         }
         return findUser;

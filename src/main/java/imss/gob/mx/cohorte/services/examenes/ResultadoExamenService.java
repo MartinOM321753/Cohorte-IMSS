@@ -90,7 +90,7 @@ public class ResultadoExamenService {
             resultadoExamen.setFechaResultado(LocalDateTime.now());
         }
         if (resultadoExamen.getFase() == null) {
-            resultadoExamen.setFase(faseService.getActiva());
+            resultadoExamen.setFase(faseService.getActivaOrNull());
         }
 
         return resultadoExamenRepository.save(resultadoExamen);

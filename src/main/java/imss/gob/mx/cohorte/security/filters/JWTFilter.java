@@ -42,7 +42,7 @@ public class JWTFilter extends OncePerRequestFilter {
                 if (userUuid != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                     UserDetails userDetails = udService.loadUserByUsername(userUuid);
 
-                    if (jwtUtils.validateToken(token, userDetails)) {
+                    if (Boolean.TRUE.equals(jwtUtils.validateToken(token, userDetails))) {
                         UsernamePasswordAuthenticationToken authToken =
                                 new UsernamePasswordAuthenticationToken(
                                         userDetails,

@@ -118,7 +118,7 @@ public class TrasladoMuestraService {
         Institucion destino = institucionRepository.findById(idInstitucionDestino)
                 .orElseThrow(() -> new ObjNotFoundException("Institución destino no encontrada: " + idInstitucionDestino));
 
-        if (!destino.getActivo()) {
+        if (!Boolean.TRUE.equals(destino.getActivo())) {
             throw new ObjConflictException("La institución destino está inactiva y no puede recibir préstamos.");
         }
         if (!Boolean.TRUE.equals(destino.getTieneBiobanco())) {
@@ -257,7 +257,7 @@ public class TrasladoMuestraService {
                 throw new ValidationException(
                         "La posición seleccionada pertenece a otra institución.");
             }
-            if (posicion.getOcupada()) {
+            if (Boolean.TRUE.equals(posicion.getOcupada())) {
                 throw new ObjConflictException("La posición de caja seleccionada ya está ocupada.");
             }
             posicionCajaService.ocuparPosicion(idPosicionCaja);

@@ -111,7 +111,7 @@ public final class ConversorValor {
         // Un numero con unidad pegada ("72.5 kg") se acepta quitando la unidad:
         // el parametro ya define cual es, y rechazarlo obligaria a reeditar el
         // archivo por algo que no cambia el valor.
-        t = t.replaceAll("(?i)\\s*[a-z/²³%µ]+\\.?$", "").trim();
+        t = t.replaceAll("(?iu)\\s*[a-z/²³%µ]+\\.?$", "").trim();
 
         t = separadorDecimal(t);
 
