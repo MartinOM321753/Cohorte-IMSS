@@ -42,7 +42,13 @@ public interface CitaRepository extends JpaRepository<Cita, Long> {
                                                   @Param("end") Instant end,
                                                   @Param("idInstitucion") Long idInstitucion);
 
-    List<Cita> findAllByPaciente_UuidAndInstitucion_IdOrderByStartAtUtcDesc(String pacienteUuid, Long idInstitucion);
+    @Query("SELECT c FROM Cita c " +
+           "LEFT JOIN FETCH c.fase " +
+           "WHERE c.paciente.uuid = :uuid AND c.institucion.id = :idInst " +
+           "ORDER BY c.startAtUtc DESC")
+    List<Cita> findAllByPaciente_UuidAndInstitucion_IdOrderByStartAtUtcDesc(
+            @Param("uuid") String pacienteUuid,
+            @Param("idInst") Long idInstitucion);
 
     /** Variante por conjunto de instituciones (atencion entre sedes del grupo). */
     List<Cita> findAllByPaciente_UuidAndInstitucion_IdInOrderByStartAtUtcDesc(String pacienteUuid, java.util.List<Long> idsInstituciones);
@@ -59,7 +65,11 @@ public interface CitaRepository extends JpaRepository<Cita, Long> {
 
     List<Cita> findByStartAtUtcBetween(Instant start, Instant end);
 
-    List<Cita> findAllByPaciente_UuidOrderByStartAtUtcDesc(String pacienteUuid);
+    @Query("SELECT c FROM Cita c " +
+           "LEFT JOIN FETCH c.fase " +
+           "WHERE c.paciente.uuid = :uuid " +
+           "ORDER BY c.startAtUtc DESC")
+    List<Cita> findAllByPaciente_UuidOrderByStartAtUtcDesc(@Param("uuid") String pacienteUuid);
 
     // ── Dashboard ────────────────────────────────────────────────────────────
 

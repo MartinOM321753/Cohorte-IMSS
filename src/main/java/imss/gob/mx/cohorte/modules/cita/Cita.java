@@ -1,5 +1,6 @@
 package imss.gob.mx.cohorte.modules.cita;
 
+import imss.gob.mx.cohorte.modules.fase.Fase;
 import imss.gob.mx.cohorte.modules.institucion.Institucion;
 import imss.gob.mx.cohorte.modules.paciente.Paciente;
 import imss.gob.mx.cohorte.modules.usuarios.user.BeanUser;
@@ -39,6 +40,10 @@ public class Cita {
     @ManyToOne(optional = false)
     @JoinColumn(name = "id_institucion", nullable = false)
     private Institucion institucion;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_fase")
+    private Fase fase;
 
     @Column(name = "start_at_utc")
     private Instant startAtUtc;
