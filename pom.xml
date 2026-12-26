@@ -27,6 +27,10 @@
     </scm>
     <properties>
         <java.version>21</java.version>
+        <sonar.projectKey>cohorte-backend</sonar.projectKey>
+        <sonar.projectName>CohorteApp Backend</sonar.projectName>
+        <sonar.java.coveragePlugin>jacoco</sonar.java.coveragePlugin>
+        <sonar.coverage.jacoco.xmlReportPaths>${project.build.directory}/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
     </properties>
     <dependencies>
         <dependency>
@@ -127,17 +131,12 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- openhtmltopdf: convierte HTML+CSS a PDF sin binarios externos.
-             Se eligio frente a Chromium headless para no meter un navegador en la
-             imagen del contenedor. Respeta @page y position:absolute, que es lo que
-             produce el disenador de reportes; a cambio no soporta flexbox ni grid,
-             asi que el HTML del reporte se arma con posiciones absolutas y tablas.
-             Arrastra PDFBox, que ademas es lo que hace falta para anexar evidencias
-             en PDF detras del reporte. -->
+        <!-- Playwright for Java: motor de PDF con Chromium headless (CSS3 completo).
+             Chromium se descarga al primer arranque y queda en cache local (~300 MB). -->
         <dependency>
-            <groupId>io.github.openhtmltopdf</groupId>
-            <artifactId>openhtmltopdf-pdfbox</artifactId>
-            <version>1.1.28</version>
+            <groupId>com.microsoft.playwright</groupId>
+            <artifactId>playwright</artifactId>
+            <version>1.52.0</version>
         </dependency>
 
         <!-- MinIO Java SDK -->
@@ -158,6 +157,14 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-aop</artifactId>
+        </dependency>
+
+        <!-- Apache PDFBox — lectura/verificación de PDF en tests -->
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+            <version>3.0.4</version>
+            <scope>test</scope>
         </dependency>
 
         <!-- Apache POI — lectura de archivos Excel (.xlsx) para importación masiva -->
@@ -210,6 +217,29 @@
                         </path>
                     </annotationProcessorPaths>
                 </configuration>
+            </plugin>
+            <!-- JaCoCo: cobertura de código -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.12</version>
+                <executions>
+                    <execution>
+                        <id>prepare-agent</id>
+                        <goals><goal>prepare-agent</goal></goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>test</phase>
+                        <goals><goal>report</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- SonarQube Scanner -->
+            <plugin>
+                <groupId>org.sonarsource.scanner.maven</groupId>
+                <artifactId>sonar-maven-plugin</artifactId>
+                <version>4.0.0.4121</version>
             </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>

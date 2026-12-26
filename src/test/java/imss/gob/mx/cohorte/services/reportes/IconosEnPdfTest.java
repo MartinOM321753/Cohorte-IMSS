@@ -27,7 +27,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 class IconosEnPdfTest {
 
-    private final ReportePdfService pdf = new ReportePdfService();
+    private final ReportePdfService pdf = new ReportePdfService(new PlaywrightMotorPdf());
 
     /** «home» en Material Symbols. */
     private static final String HOME = "e88a";

@@ -24,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class ReportePdfServiceTest {
 
-    private final ReportePdfService servicio = new ReportePdfService();
+    private final ReportePdfService servicio = new ReportePdfService(new PlaywrightMotorPdf());
 
     private String htmlCon(String cuerpo) {
         return """

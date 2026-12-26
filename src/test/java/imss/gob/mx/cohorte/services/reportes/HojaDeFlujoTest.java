@@ -41,7 +41,7 @@ class HojaDeFlujoTest {
             new BloqueEstudios(), new BloqueExamenes(resolvedor),
             new BloqueLista(resolvedor),
             new EvidenciasReporte(null, null), new ImagenesReporte(null));
-    private final ReportePdfService pdf = new ReportePdfService();
+    private final ReportePdfService pdf = new ReportePdfService(new PlaywrightMotorPdf());
 
     // ── Escenario ────────────────────────────────────────────────────────────
 

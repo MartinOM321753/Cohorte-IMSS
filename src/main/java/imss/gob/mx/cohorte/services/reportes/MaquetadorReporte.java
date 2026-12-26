@@ -145,13 +145,14 @@ public class MaquetadorReporte {
         String caja = "position:relative;width:100%;";
 
         String dibujo = switch (tipo) {
-            case "texto"  -> texto(el, caja, ctx);
-            case "imagen" -> imagen(el, cajaConAlto(el, caja), cacheImagenes);
-            case "figura" -> figura(el, cajaConAlto(el, caja));
-            case "datos"  -> datos(el, caja, ctx);
-            case "icono"  -> icono(el, cajaConAlto(el, caja));
-            case "tabla"  -> tabla(el, caja, ctx);
-            case "lista"  -> lista(el, caja, ctx);
+            case "texto"   -> texto(el, caja, ctx);
+            case "imagen"  -> imagen(el, cajaConAlto(el, caja), cacheImagenes);
+            case "figura"  -> figura(el, cajaConAlto(el, caja));
+            case "datos"   -> datos(el, caja, ctx);
+            case "icono"   -> icono(el, cajaConAlto(el, caja));
+            case "tabla"   -> tabla(el, caja, ctx);
+            case "lista"   -> lista(el, caja, ctx);
+            case "grafica" -> grafica(el, cajaConAlto(el, caja), ctx);
             default -> "";
         };
         if (dibujo.isEmpty()) return "";
@@ -217,13 +218,14 @@ public class MaquetadorReporte {
                 + (giro != 0 ? "transform:rotate(" + giro + "deg);" : "");
 
         return switch (el.path("tipo").asText("")) {
-            case "texto"  -> texto(el, caja, ctx);
-            case "imagen" -> imagen(el, caja, cacheImagenes);
-            case "figura" -> figura(el, caja);
-            case "datos"  -> datos(el, caja, ctx);
-            case "icono"  -> icono(el, caja);
-            case "tabla"  -> tabla(el, caja, ctx);
-            case "lista"  -> lista(el, caja, ctx);
+            case "texto"   -> texto(el, caja, ctx);
+            case "imagen"  -> imagen(el, caja, cacheImagenes);
+            case "figura"  -> figura(el, caja);
+            case "datos"   -> datos(el, caja, ctx);
+            case "icono"   -> icono(el, caja);
+            case "tabla"   -> tabla(el, caja, ctx);
+            case "lista"   -> lista(el, caja, ctx);
+            case "grafica" -> grafica(el, caja, ctx);
             default -> "";
         };
     }
@@ -240,6 +242,50 @@ public class MaquetadorReporte {
      * <p>Como una tabla, se deja crecer: en una hoja de flujo se parte entre páginas,
      * y en el lienzo se comporta igual que la tabla de datos.</p>
      */
+    /**
+     * Una gráfica SVG embebida.
+     *
+     * <p>Requiere el motor Playwright (Chromium renderiza SVG nativamente). Con
+     * openhtmltopdf el elemento se omite en silencio.</p>
+     */
+    private String grafica(JsonNode el, String caja, ContextoReporte ctx) {
+        String clave = el.path("clave").asText("");
+        String tipoGrafica = el.path("tipoGrafica").asText("barras");
+        String color1 = el.path("colorPrimario").asText("#378ADD");
+        String color2 = el.path("colorSecundario").asText("#5DCAA5");
+        boolean leyenda = el.path("mostrarLeyenda").asBoolean(true);
+        boolean ejes = el.path("mostrarEjes").asBoolean(true);
+
+        List<GraficaReporte.Dato> datos = datosParaGrafica(clave, ctx, seleccion(el));
+        if (datos.isEmpty()) return "";
+
+        String svg = GraficaReporte.svg(tipoGrafica, datos,
+                el.path("anchoMm").asDouble(60), el.path("altoMm").asDouble(40),
+                color1, color2, leyenda, ejes);
+
+        return "<div style=\"" + caja + "overflow:hidden;\">" + svg + "</div>";
+    }
+
+    private List<GraficaReporte.Dato> datosParaGrafica(String clave, ContextoReporte ctx,
+                                                        List<Long> seleccion) {
+        Persona.Sexo sexo = ctx.persona() != null ? ctx.persona().getSexo() : null;
+
+        List<BloqueLista.Fila> filas;
+        if (ClaveCampo.BLOQUE_LISTADO_EXAMENES.equals(clave)) {
+            filas = bloqueLista.deExamenes(ctx, seleccion);
+        } else {
+            ClaveCampo.BloqueEstudio bloque = ClaveCampo.comoBloqueEstudio(clave);
+            if (bloque == null || !"resultados".equals(bloque.bloque())) return List.of();
+            filas = bloqueLista.deEstudio(
+                    ctx.estudioDeTipo(bloque.idTipo()).orElse(null), sexo, seleccion);
+        }
+
+        return filas.stream()
+                .filter(f -> f.numero() != null)
+                .map(f -> new GraficaReporte.Dato(f.nombre(), f.numero()))
+                .toList();
+    }
+
     private String lista(JsonNode el, String caja, ContextoReporte ctx) {
         String clave = el.path("clave").asText("");
         Persona.Sexo sexo = ctx.persona() != null ? ctx.persona().getSexo() : null;
@@ -303,23 +349,13 @@ public class MaquetadorReporte {
         ImagenesReporte.Resuelta img = imagenes.resuelta(clave, cacheImagenes);
         if (img == null) return "";
 
-        // El tamaño y la posición se calculan aquí y no con object-fit, que este
-        // motor no conoce: con él, «entera» y «recortada» salían estiradas en el
-        // papel aunque en el editor se vieran bien.
-        EncuadreImagen enc = EncuadreImagen.de(
-                el.path("anchoMm").asDouble(0), el.path("altoMm").asDouble(0),
-                img.anchoPx(), img.altoPx(),
-                el.path("ajuste").asText("contener"),
-                el.path("zoom").asDouble(1),
-                el.path("desplazamientoXMm").asDouble(0),
-                el.path("desplazamientoYMm").asDouble(0));
-
         String alt = el.path("descripcion").asText("");
+        String ajuste = el.path("ajuste").asText("contener");
+
+        String objectFit = "recortar".equals(ajuste) ? "cover" : "contain";
         return "<div style=\"" + caja + "overflow:hidden;\">"
                 + "<img src=\"" + img.dataUri() + "\" alt=\"" + Html.escapar(alt)
-                + "\" style=\"position:absolute;"
-                + "left:" + enc.izquierdaMm() + "mm;top:" + enc.arribaMm() + "mm;"
-                + "width:" + enc.anchoMm() + "mm;height:" + enc.altoMm() + "mm;\"/></div>";
+                + "\" style=\"width:100%;height:100%;object-fit:" + objectFit + ";\"/></div>";
     }
 
     /**
@@ -648,26 +684,26 @@ public class MaquetadorReporte {
      * un relleno en la caja sólo separa la primera.</p>
      */
     private String estilos(double anchoMm, double altoMm, MargenesFlujo m) {
-        return "@page { size: " + anchoMm + "mm " + altoMm + "mm; margin: 0; }\n"
-             + "@page flujo { size: " + anchoMm + "mm " + altoMm + "mm; margin: "
-             + m.arribaMm() + "mm " + m.derechaMm() + "mm "
-             + m.abajoMm() + "mm " + m.izquierdaMm() + "mm; }\n"
-             + "body { margin:0; font-family: sans-serif; color:#111; }\n"
-             + ".hoja { position:relative; width:" + anchoMm + "mm; height:" + altoMm + "mm;"
-             + " page-break-after: always; overflow:hidden; }\n"
-             + ".hoja:last-child { page-break-after: auto; }\n"
-             // El ancho va escrito y no en 100%. El motor coloca el contenido dentro
-             // del margen de la @page, pero un porcentaje lo resuelve contra el ancho
-             // del PAPEL, no contra el area util: una tabla al 100% se salia 32 mm por
-             // la derecha y lo alineado a ese lado —la columna de estado— caia fuera
-             // de la hoja y no se imprimia. Nada fallaba; la columna simplemente no
-             // estaba.
-             + ".hoja-flujo { page: flujo; position:relative; page-break-after: always;"
-             + " width:" + (anchoMm - m.izquierdaMm() - m.derechaMm()) + "mm; }\n"
-             + ".hoja-flujo:last-child { page-break-after: auto; }\n"
-             + ".evid { display:inline-block; vertical-align:top; margin:0 3mm 3mm 0; }\n"
-             + ".evid-img { max-width:80mm; max-height:80mm; border:0.2mm solid #dde5e9; }\n"
-             + ".evid-pie { font-size:7.5pt; color:#5a6b78; margin-top:1mm; }\n"
-             + ".evid-nota { font-style:italic; }\n";
+        StringBuilder css = new StringBuilder(1024);
+        css.append("@page { size: ").append(anchoMm).append("mm ").append(altoMm).append("mm; margin: 0; }\n")
+           .append("@page flujo { size: ").append(anchoMm).append("mm ").append(altoMm).append("mm; margin: ")
+           .append(m.arribaMm()).append("mm ").append(m.derechaMm()).append("mm ")
+           .append(m.abajoMm()).append("mm ").append(m.izquierdaMm()).append("mm; }\n")
+           .append("body { margin:0; font-family: sans-serif; color:#111; }\n")
+           .append(".hoja { position:relative; width:").append(anchoMm).append("mm; height:").append(altoMm).append("mm;")
+           .append(" page-break-after: always; overflow:hidden; }\n")
+           .append(".hoja:last-child { page-break-after: auto; }\n")
+           .append(".hoja-flujo { page: flujo; position:relative; page-break-after: always;")
+           .append(" width:").append(anchoMm - m.izquierdaMm() - m.derechaMm()).append("mm; }\n")
+           .append(".hoja-flujo:last-child { page-break-after: auto; }\n");
+
+        css.append(".evid-galeria { display:flex; flex-wrap:wrap; gap:3mm; }\n")
+           .append(".evid { margin:0; }\n");
+
+        css.append(".evid-img { max-width:80mm; max-height:80mm; border:0.2mm solid #dde5e9; }\n")
+           .append(".evid-pie { font-size:7.5pt; color:#5a6b78; margin-top:1mm; }\n")
+           .append(".evid-nota { font-style:italic; }\n");
+
+        return css.toString();
     }
 }
