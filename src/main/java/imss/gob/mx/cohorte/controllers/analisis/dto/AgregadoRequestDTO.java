@@ -65,5 +65,8 @@ public class AgregadoRequestDTO {
 
         /** Número de barras del histograma (solo {@code DISTRIBUCION}). */
         private Integer bins;
+
+        /** IDs de fase a incluir; vacío/null = todas las fases. */
+        private List<Long> idsFase;
     }
 }

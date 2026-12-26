@@ -12,6 +12,7 @@ import imss.gob.mx.cohorte.controllers.analisis.dto.VistaAnalisisDTO;
 import imss.gob.mx.cohorte.controllers.analisis.dto.VistaAnalisisRequestDTO;
 import imss.gob.mx.cohorte.modules.analisis.Metrica;
 import imss.gob.mx.cohorte.services.analisis.AnalisisExportService;
+import imss.gob.mx.cohorte.services.analisis.ReporteEstadisticoPdfService;
 import imss.gob.mx.cohorte.utils.APIResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -48,6 +49,7 @@ import java.util.List;
 public class AnalisisController {
 
     private final AnalisisApplicationService appService;
+    private final ReporteEstadisticoPdfService reportePdfService;
 
     @GetMapping("/metricas")
     @Operation(summary = "Catálogo de métricas analizables",
@@ -98,6 +100,32 @@ public class AnalisisController {
                         "attachment; filename=\"" + descarga.nombreArchivo() + "\"")
                 .contentType(new MediaType("text", "csv", StandardCharsets.UTF_8))
                 .body(descarga.contenido());
+    }
+
+    @PostMapping("/reporte-pdf")
+    @Operation(summary = "Reporte estadístico en PDF",
+               description = "Genera un PDF con tablas de resumen estadístico (n, media, mediana, DE, "
+                           + "percentiles, en/fuera de rango) y gráficas SVG para cada métrica solicitada. "
+                           + "Se aplica la misma supresión k-anónima que en /agregado.")
+    @PreAuthorize("hasAuthority('ANALISIS_EXPORTAR')")
+    public ResponseEntity<byte[]> reportePdf(
+            @Validated @RequestBody AgregadoRequestDTO req,
+            @RequestParam(name = "titulo", required = false) String titulo) {
+        List<SerieAgregadaDTO> series = appService.agregar(req);
+
+        var filtros = req.getFiltros();
+        ReporteEstadisticoPdfService.FiltrosResumen resumen = filtros != null
+                ? new ReporteEstadisticoPdfService.FiltrosResumen(
+                        filtros.getSexos(), filtros.getEdadMin(), filtros.getEdadMax(),
+                        filtros.getRangosEdad(), filtros.getFechaDesde(), filtros.getFechaHasta(), null)
+                : null;
+
+        byte[] pdf = reportePdfService.generar(series, resumen, titulo);
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        "attachment; filename=\"reporte-estadistico.pdf\"")
+                .contentType(MediaType.APPLICATION_PDF)
+                .body(pdf);
     }
 
     @PostMapping("/correlacion")
