@@ -86,9 +86,10 @@ class CargaMasivaMuestrasTest {
         loteRepository = mock(imss.gob.mx.cohorte.modules.almacenamiento.lote.LoteRepository.class);
         when(loteRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));
 
+        var faseService = mock(imss.gob.mx.cohorte.services.fase.FaseService.class);
         servicio = new CargaMasivaMuestrasService(lector, tipoMuestraService, pacienteRepository,
                 accesoService, muestraRepository, cajaRepository, posicionCajaRepository,
-                muestraTipoInstitucionRepository, contexto, historial, loteRepository);
+                muestraTipoInstitucionRepository, contexto, historial, loteRepository, faseService);
 
         siguienteId = 100L;
         huecos.clear();

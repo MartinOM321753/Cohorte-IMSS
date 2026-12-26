@@ -280,7 +280,7 @@ public class CargaMasivaProtocoloService {
 
             // Crear TODOS los padres del protocolo
             Map<Integer, Muestra> padrePorOrden = new LinkedHashMap<>();
-            Fase faseActiva = faseService.getActiva();
+            Fase faseActiva = faseService.getActivaOrNull();
             for (TuboProtocolo tubo : tubosActivos) {
                 int orden = tubo.getOrden() != null ? tubo.getOrden() : 1;
                 boolean esAlicuotar = tubo.getAccion() == AccionTubo.ALICUOTAR;

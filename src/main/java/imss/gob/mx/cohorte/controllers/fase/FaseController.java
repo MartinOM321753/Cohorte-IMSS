@@ -3,6 +3,7 @@ package imss.gob.mx.cohorte.controllers.fase;
 import imss.gob.mx.cohorte.application.fase.FaseApplicationService;
 import imss.gob.mx.cohorte.controllers.fase.dto.FaseMapper;
 import imss.gob.mx.cohorte.controllers.fase.dto.FaseRequestDTO;
+import imss.gob.mx.cohorte.controllers.fase.dto.FaseResumenAgregadoDTO;
 import imss.gob.mx.cohorte.modules.fase.Fase;
 import imss.gob.mx.cohorte.utils.APIResponse;
 import io.swagger.v3.oas.annotations.Operation;
@@ -86,5 +87,14 @@ public class FaseController {
         Fase activada = faseApplicationService.activar(id);
         return ResponseEntity.ok(new APIResponse("Fase activada exitosamente",
                 FaseMapper.toResponseDTO(activada), false, HttpStatus.OK));
+    }
+
+    @GetMapping("/resumen")
+    @Operation(summary = "Resumen agregado por fase",
+            description = "Conteos de participantes, muestras, estudios, resultados y protocolos por cada fase. Listo para pintar en el dashboard sin más agregaciones del lado frontend.")
+    public ResponseEntity<APIResponse> getResumen() {
+        List<FaseResumenAgregadoDTO> resumen = faseApplicationService.getResumenAgregado();
+        return ResponseEntity.ok(new APIResponse("Resumen por fase",
+                resumen, false, HttpStatus.OK));
     }
 }

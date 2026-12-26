@@ -22,12 +22,14 @@ public interface ResultadoExamenRepository extends JpaRepository<ResultadoExamen
          + "FROM ResultadoExamen r JOIN r.paciente pac JOIN pac.persona p "
          + "WHERE r.examen.Id = :examenId AND r.institucion.id IN :instituciones "
          + "AND (:desde IS NULL OR r.fechaResultado >= :desde) "
-         + "AND (:hasta IS NULL OR r.fechaResultado <= :hasta)")
+         + "AND (:hasta IS NULL OR r.fechaResultado <= :hasta) "
+         + "AND (:idsFase IS NULL OR r.fase.id IN :idsFase)")
     List<NumericoProy> proyeccionPorExamen(
             @Param("examenId")      Long examenId,
             @Param("instituciones") Collection<Long> instituciones,
             @Param("desde")         LocalDateTime desde,
-            @Param("hasta")         LocalDateTime hasta);
+            @Param("hasta")         LocalDateTime hasta,
+            @Param("idsFase")       Collection<Long> idsFase);
 
     /** Filas crudas (con folio) de un examen, para la exportación a nivel participante. */
     @Query("SELECT new imss.gob.mx.cohorte.modules.analisis.CrudoNumProy("
@@ -35,12 +37,14 @@ public interface ResultadoExamenRepository extends JpaRepository<ResultadoExamen
          + "FROM ResultadoExamen r JOIN r.paciente pac JOIN pac.persona p "
          + "WHERE r.examen.Id = :examenId AND r.institucion.id IN :instituciones "
          + "AND (:desde IS NULL OR r.fechaResultado >= :desde) "
-         + "AND (:hasta IS NULL OR r.fechaResultado <= :hasta)")
+         + "AND (:hasta IS NULL OR r.fechaResultado <= :hasta) "
+         + "AND (:idsFase IS NULL OR r.fase.id IN :idsFase)")
     List<CrudoNumProy> crudoPorExamen(
             @Param("examenId")      Long examenId,
             @Param("instituciones") Collection<Long> instituciones,
             @Param("desde")         LocalDateTime desde,
-            @Param("hasta")         LocalDateTime hasta);
+            @Param("hasta")         LocalDateTime hasta,
+            @Param("idsFase")       Collection<Long> idsFase);
 
     /**
      * Lo ya registrado para un grupo de participantes y examenes.

@@ -33,12 +33,14 @@ public interface ResultadoEstudioRepository extends JpaRepository<ResultadoEstud
          + "FROM ResultadoEstudio r JOIN r.estudio e JOIN e.paciente pac JOIN pac.persona p "
          + "WHERE r.parametro.Id = :parametroId AND e.institucion.id IN :instituciones "
          + "AND (:desde IS NULL OR e.fechaEstudio >= :desde) "
-         + "AND (:hasta IS NULL OR e.fechaEstudio <= :hasta)")
+         + "AND (:hasta IS NULL OR e.fechaEstudio <= :hasta) "
+         + "AND (:idsFase IS NULL OR e.fase.id IN :idsFase)")
     List<ResultadoProyeccion> proyeccionPorParametro(
             @Param("parametroId")   Long parametroId,
             @Param("instituciones") Collection<Long> instituciones,
             @Param("desde")         LocalDateTime desde,
-            @Param("hasta")         LocalDateTime hasta);
+            @Param("hasta")         LocalDateTime hasta,
+            @Param("idsFase")       Collection<Long> idsFase);
 
     /** Filas crudas (con folio) de un parámetro, para la exportación a nivel participante. */
     @Query("SELECT new imss.gob.mx.cohorte.modules.analisis.CrudoProy("
@@ -47,10 +49,12 @@ public interface ResultadoEstudioRepository extends JpaRepository<ResultadoEstud
          + "FROM ResultadoEstudio r JOIN r.estudio e JOIN e.paciente pac JOIN pac.persona p "
          + "WHERE r.parametro.Id = :parametroId AND e.institucion.id IN :instituciones "
          + "AND (:desde IS NULL OR e.fechaEstudio >= :desde) "
-         + "AND (:hasta IS NULL OR e.fechaEstudio <= :hasta)")
+         + "AND (:hasta IS NULL OR e.fechaEstudio <= :hasta) "
+         + "AND (:idsFase IS NULL OR e.fase.id IN :idsFase)")
     List<CrudoProy> crudoPorParametro(
             @Param("parametroId")   Long parametroId,
             @Param("instituciones") Collection<Long> instituciones,
             @Param("desde")         LocalDateTime desde,
-            @Param("hasta")         LocalDateTime hasta);
+            @Param("hasta")         LocalDateTime hasta,
+            @Param("idsFase")       Collection<Long> idsFase);
 }

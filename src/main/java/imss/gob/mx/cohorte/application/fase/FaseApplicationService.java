@@ -1,11 +1,14 @@
 package imss.gob.mx.cohorte.application.fase;
 
+import imss.gob.mx.cohorte.controllers.fase.dto.FaseMapper;
+import imss.gob.mx.cohorte.controllers.fase.dto.FaseResumenAgregadoDTO;
 import imss.gob.mx.cohorte.modules.fase.Fase;
 import imss.gob.mx.cohorte.services.fase.FaseService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -54,5 +57,25 @@ public class FaseApplicationService {
     @Transactional
     public Fase activar(Long id) {
         return faseService.activar(id);
+    }
+
+    @Transactional(readOnly = true)
+    public List<FaseResumenAgregadoDTO> getResumenAgregado() {
+        List<Object[]> filas = faseService.conteosPorFase();
+        List<FaseResumenAgregadoDTO> resultado = new ArrayList<>();
+        for (Object[] fila : filas) {
+            Long idFase = (Long) fila[0];
+            Fase fase = faseService.getByIdInterno(idFase);
+            if (fase == null) continue;
+            resultado.add(new FaseResumenAgregadoDTO(
+                    FaseMapper.toResumenDTO(fase),
+                    (Long) fila[1],
+                    (Long) fila[2],
+                    (Long) fila[3],
+                    (Long) fila[4],
+                    (Long) fila[5]
+            ));
+        }
+        return resultado;
     }
 }

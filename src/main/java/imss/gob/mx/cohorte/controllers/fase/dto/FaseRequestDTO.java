@@ -5,6 +5,8 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
+import java.time.LocalDate;
+
 @Data
 public class FaseRequestDTO {
 
@@ -21,4 +23,8 @@ public class FaseRequestDTO {
 
     @Positive(message = "El orden debe ser positivo")
     private Integer orden;
+
+    private LocalDate fechaInicio;
+
+    private LocalDate fechaFin;
 }

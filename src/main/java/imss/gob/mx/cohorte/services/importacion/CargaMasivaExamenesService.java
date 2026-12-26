@@ -329,7 +329,7 @@ public class CargaMasivaExamenesService {
                 // sedes pueden ser distintas y el registro guarda quien lo hizo.
                 r.setInstitucion(institucionContextService.getInstitucionActual());
                 if (r.getFase() == null) {
-                    r.setFase(faseService.getActiva());
+                    r.setFase(faseService.getActivaOrNull());
                 }
 
                 boolean eraNuevo = v.idResultadoExistente() == null;

@@ -14,6 +14,8 @@ public final class FaseMapper {
         fase.setNombre(dto.getNombre());
         fase.setDescripcion(dto.getDescripcion());
         fase.setOrden(dto.getOrden());
+        fase.setFechaInicio(dto.getFechaInicio());
+        fase.setFechaFin(dto.getFechaFin());
         return fase;
     }
 
@@ -27,6 +29,8 @@ public final class FaseMapper {
         dto.setDescripcion(fase.getDescripcion());
         dto.setOrden(fase.getOrden());
         dto.setActiva(fase.getActiva());
+        dto.setFechaInicio(fase.getFechaInicio());
+        dto.setFechaFin(fase.getFechaFin());
         dto.setFechaRegistro(fase.getFechaRegistro());
         dto.setFechaActualizacion(fase.getFechaActualizacion());
         return dto;

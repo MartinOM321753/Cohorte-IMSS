@@ -326,7 +326,7 @@ public class MuestraService {
         // La fase se sella al crear: si el flujo no mandó una específica (p. ej.
         // importador histórico), se toma la fase activa del sistema.
         if (muestra.getFase() == null) {
-            muestra.setFase(faseService.getActiva());
+            muestra.setFase(faseService.getActivaOrNull());
         }
 
         return muestraRepository.save(muestra);
@@ -356,7 +356,7 @@ public class MuestraService {
         // (flujos antiguos), cae a la fase activa.
         if (alicuota.getFase() == null) {
             Fase heredada = alicuota.getMuestraPadre() != null ? alicuota.getMuestraPadre().getFase() : null;
-            alicuota.setFase(heredada != null ? heredada : faseService.getActiva());
+            alicuota.setFase(heredada != null ? heredada : faseService.getActivaOrNull());
         }
 
         return muestraRepository.save(alicuota);
@@ -392,7 +392,7 @@ public class MuestraService {
                         "La posición seleccionada pertenece a una institución diferente "
                         + "a la que tiene la muestra actualmente.");
             }
-            if (nuevaPos.getOcupada()) {
+            if (Boolean.TRUE.equals(nuevaPos.getOcupada())) {
                 throw new ObjConflictException("La posición de caja destino ya está ocupada");
             }
             if (idPosActual != null) {
@@ -623,7 +623,7 @@ public class MuestraService {
                     "La posición seleccionada pertenece a una institución diferente a la que tiene la muestra actualmente.");
         }
 
-        if (nuevaPos.getOcupada()) {
+        if (Boolean.TRUE.equals(nuevaPos.getOcupada())) {
             throw new ObjConflictException("La posición de caja seleccionada ya está ocupada.");
         }
 

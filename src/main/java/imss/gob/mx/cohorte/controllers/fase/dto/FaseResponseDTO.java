@@ -2,6 +2,7 @@ package imss.gob.mx.cohorte.controllers.fase.dto;
 
 import lombok.Data;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 /** Representación completa de una fase (vista de catálogo). */
@@ -14,6 +15,8 @@ public class FaseResponseDTO {
     private String descripcion;
     private Integer orden;
     private Boolean activa;
+    private LocalDate fechaInicio;
+    private LocalDate fechaFin;
     private LocalDateTime fechaRegistro;
     private LocalDateTime fechaActualizacion;
 }

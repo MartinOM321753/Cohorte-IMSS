@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -40,6 +41,11 @@ public class FaseService {
                 .orElseThrow(() -> new ObjNotFoundException("No hay una fase activa configurada."));
     }
 
+    @Transactional(readOnly = true)
+    public Fase getActivaOrNull() {
+        return repository.findFirstByActivaTrue().orElse(null);
+    }
+
     @Transactional
     public Fase create(Fase entrada) {
         String codigo = normalizarCodigo(entrada.getCodigo());
@@ -51,7 +57,8 @@ public class FaseService {
         nueva.setNombre(entrada.getNombre().trim());
         nueva.setDescripcion(entrada.getDescripcion());
         nueva.setOrden(entrada.getOrden() != null ? entrada.getOrden() : codigoAOrden(codigo));
-        // Las fases nuevas no se activan al crear — se activan vía el endpoint dedicado.
+        nueva.setFechaInicio(entrada.getFechaInicio());
+        nueva.setFechaFin(entrada.getFechaFin());
         nueva.setActiva(false);
         return repository.save(nueva);
     }
@@ -67,6 +74,8 @@ public class FaseService {
         bd.setNombre(entrada.getNombre().trim());
         bd.setDescripcion(entrada.getDescripcion());
         if (entrada.getOrden() != null) bd.setOrden(entrada.getOrden());
+        bd.setFechaInicio(entrada.getFechaInicio());
+        bd.setFechaFin(entrada.getFechaFin());
         return repository.save(bd);
     }
 
@@ -86,6 +95,22 @@ public class FaseService {
         repository.flush();
         objetivo.setActiva(true);
         return repository.save(objetivo);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Object[]> conteosPorFase() {
+        return repository.conteosPorFase();
+    }
+
+    @Transactional(readOnly = true)
+    public Fase getByFechaOrNull(LocalDate fecha) {
+        if (fecha == null) return null;
+        return repository.findByFechaEnRango(fecha).orElse(null);
+    }
+
+    @Transactional(readOnly = true)
+    public Fase getByIdInterno(Long id) {
+        return repository.findById(id).orElse(null);
     }
 
     private String normalizarCodigo(String codigo) {

@@ -28,6 +28,9 @@ import java.util.UUID;
 @AllArgsConstructor
 public class InitialConfig implements CommandLineRunner {
 
+    private static final String ADMIN_DEFAULT_PASSWORD_ENV = "ADMIN_DEFAULT_PASSWORD";
+    private static final String ADMIN_DEFAULT_PASSWORD_FALLBACK = "Ch4ng3M3!2026";
+
     private final RoleRepository roleRepository;
     private final UserRepository userRepository;
     private final PersonaRepository personaRepository;
@@ -71,7 +74,11 @@ public class InitialConfig implements CommandLineRunner {
 
         BeanUser admin = new BeanUser();
         admin.setUsername("admin");
-        admin.setPassword(passwordEncoder.encode("password123"));
+        String defaultPwd = System.getenv(ADMIN_DEFAULT_PASSWORD_ENV);
+        if (defaultPwd == null || defaultPwd.isBlank()) {
+            defaultPwd = ADMIN_DEFAULT_PASSWORD_FALLBACK;
+        }
+        admin.setPassword(passwordEncoder.encode(defaultPwd));
         admin.setActivo(true);
         admin.setRol(rolRoot);
         admin.setInstitucion(institucionRaiz);
@@ -134,7 +141,8 @@ public class InitialConfig implements CommandLineRunner {
                     tipo.setActivo(true);
                     return tipoInstitucionRepository.saveAndFlush(tipo);
                 });
-        tipoInstitucionRepository.findByNombreIgnoreCase("INSP").orElseGet(() -> {
+        @SuppressWarnings("unused")
+        TipoInstitucion tipoInsp = tipoInstitucionRepository.findByNombreIgnoreCase("INSP").orElseGet(() -> {
             TipoInstitucion tipo = new TipoInstitucion();
             tipo.setNombre("INSP");
             tipo.setActivo(true);

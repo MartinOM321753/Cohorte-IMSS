@@ -67,10 +67,10 @@ public class Paciente {
      * Fase en la que ingresó el participante. Se fija al crear al participante
      * tomando la fase activa en ese momento y no cambia después aunque la fase
      * activa del sistema avance — es inmutable por diseño, salvo override manual
-     * del administrador. Nunca es nula tras la migración 2026-12-04.
+     * del administrador. Nullable para compatibilidad con bases existentes.
      */
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_fase_ingreso", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_fase_ingreso")
     private Fase faseIngreso;
 
 

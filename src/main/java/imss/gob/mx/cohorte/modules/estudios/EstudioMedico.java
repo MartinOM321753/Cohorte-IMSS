@@ -49,8 +49,8 @@ public class EstudioMedico {
     private Institucion institucion;
 
     /** Fase en la que se registró el estudio (fase activa en ese momento). */
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_fase", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_fase")
     private Fase fase;
 
     @OneToMany(mappedBy = "estudio", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)

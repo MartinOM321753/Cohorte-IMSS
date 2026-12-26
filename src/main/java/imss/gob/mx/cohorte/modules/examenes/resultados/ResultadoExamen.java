@@ -61,8 +61,8 @@ public class ResultadoExamen {
     private Institucion institucion;
 
     /** Fase a la que pertenece el resultado (fase activa al capturar). */
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_fase", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_fase")
     private Fase fase;
 
 

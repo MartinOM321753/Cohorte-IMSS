@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -47,6 +48,12 @@ public class Fase {
     /** Orden de presentación en UI (1..N); no implica jerarquía. */
     @Column(name = "orden", nullable = false)
     private Integer orden;
+
+    @Column(name = "fecha_inicio")
+    private LocalDate fechaInicio;
+
+    @Column(name = "fecha_fin")
+    private LocalDate fechaFin;
 
     /**
      * Sólo una fila puede tener activa = true: lo sostiene un índice único

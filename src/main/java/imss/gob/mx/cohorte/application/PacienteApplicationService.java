@@ -201,7 +201,7 @@ public class PacienteApplicationService {
         // La fase de ingreso se sella con la fase activa del sistema en el
         // momento del alta y no cambia después aunque el administrador avance
         // la fase activa — un override manual es el único camino de cambio.
-        paciente.setFaseIngreso(faseService.getActiva());
+        paciente.setFaseIngreso(faseService.getActivaOrNull());
         return pacienteService.cretePatient(paciente);
     }
 
@@ -435,6 +435,7 @@ public class PacienteApplicationService {
      * El ámbito (las instituciones visibles) se resuelve ahora, porque el hilo de fondo
      * no tiene la sesión de quien pidió el cambio.</p>
      */
+    @Transactional(readOnly = true)
     public void reasignarInstitucionPorRangoAsync(int folioDesde, int folioHasta, Long idInstitucionDestino) {
         if (folioDesde > folioHasta) {
             throw new ValidationException("El folio inicial no puede ser mayor que el folio final");

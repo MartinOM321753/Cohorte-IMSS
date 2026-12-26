@@ -121,7 +121,7 @@ public class PacienteImportRowService {
         paciente.setInstitucion(institucion);
         // La importación CSV ingresa participantes nuevos — se marcan en la fase
         // activa del sistema. El importador de histórico es un flujo distinto.
-        paciente.setFaseIngreso(faseService.getActiva());
+        paciente.setFaseIngreso(faseService.getActivaOrNull());
         paciente.setActivo(activo);
         paciente.setFechaRegistro(LocalDateTime.now());
         paciente.setFechaActualizacion(LocalDateTime.now());

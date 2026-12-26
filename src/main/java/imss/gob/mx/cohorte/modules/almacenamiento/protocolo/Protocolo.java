@@ -63,8 +63,8 @@ public class Protocolo {
      * cargar muestras históricas de una fase anterior (p. ej. una copia del
      * protocolo F3 que solo se use al importar). NOT NULL tras la migración.
      */
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_fase", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_fase")
     private Fase fase;
 
     @OneToMany(mappedBy = "protocolo", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)

@@ -100,6 +100,8 @@ public class CargaMasivaMuestrasService {
 
     private static final DateTimeFormatter SALIDA = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm");
 
+
+
     // ── Entradas ─────────────────────────────────────────────────────────────
 
     @Transactional(readOnly = true)
@@ -263,6 +265,8 @@ public class CargaMasivaMuestrasService {
         // fila: leerlo distinto en dos filas es lo que mueve muestras de mes sin
         // que nadie lo note.
         NormalizadorFecha.Interpretacion interpretacion = interpretarFechas(tabla, emparejado);
+        NormalizadorFecha.Orden ordenFechas = interpretacion != null
+                ? interpretacion.orden() : NormalizadorFecha.Orden.DIA_MES;
 
         Map<String, Paciente> porFolio = resolverParticipantes(tabla, emparejado.indiceDe(ColumnaMuestra.FOLIO));
         Catalogo catalogo = cargarCatalogo();
@@ -277,7 +281,7 @@ public class CargaMasivaMuestrasService {
         List<FilaResuelta> resueltas = new ArrayList<>(tabla.totalFilas());
         for (int i = 0; i < tabla.filas().size(); i++) {
             resueltas.add(resolverFila(tabla.filas().get(i), tabla.numerosDeFila().get(i),
-                    emparejado, porFolio, catalogo, cajas, interpretacion.orden(), porOmision,
+                    emparejado, porFolio, catalogo, cajas, ordenFechas, porOmision,
                     huecosDelArchivo, vialesDelArchivo));
         }
 
@@ -695,7 +699,7 @@ public class CargaMasivaMuestrasService {
                 }
             }
 
-            Fase faseActiva = faseService.getActiva();
+            Fase faseActiva = faseService.getActivaOrNull();
             Muestra padre = new Muestra();
             padre.setEtiqueta(lote.etiquetaPadre);
             padre.setPaciente(lote.paciente);
