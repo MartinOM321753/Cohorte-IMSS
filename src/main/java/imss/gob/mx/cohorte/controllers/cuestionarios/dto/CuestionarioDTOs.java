@@ -131,8 +131,8 @@ public final class CuestionarioDTOs {
         private Integer pagina;
         private Integer orden;
 
-        /** Cómo se pinta el bloque: {@code LISTA}, {@code MATRIZ} o {@code ESCALA}. */
-        @Pattern(regexp = "LISTA|MATRIZ|ESCALA")
+        /** Cómo se pinta el bloque: {@code LISTA}, {@code MATRIZ}, {@code ESCALA} o {@code SELECTOR}. */
+        @Pattern(regexp = "LISTA|MATRIZ|ESCALA|SELECTOR")
         private String presentacion;
     }
 

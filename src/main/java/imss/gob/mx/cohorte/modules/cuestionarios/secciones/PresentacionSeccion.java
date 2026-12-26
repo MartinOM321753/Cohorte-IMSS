@@ -47,5 +47,15 @@ public enum PresentacionSeccion {
      * veintidós alimentos así es ilegible: el participante pierde la referencia de
      * qué escala está usando en cuanto pasa del tercer renglón.</p>
      */
-    ESCALA
+    ESCALA,
+
+    /**
+     * Selector con buscador: cada pregunta de opción única se pinta como un
+     * desplegable con campo de búsqueda en vez de una lista de radio buttons.
+     *
+     * <p>Es lo que conviene cuando el catálogo de opciones es largo —treinta y
+     * cuatro estados, doscientos municipios— y el participante o el capturista
+     * necesita encontrar la suya sin recorrer toda la lista.</p>
+     */
+    SELECTOR
 }
