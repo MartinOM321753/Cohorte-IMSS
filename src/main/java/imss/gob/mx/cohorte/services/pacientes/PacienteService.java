@@ -36,7 +36,7 @@ public class PacienteService {
     public Paciente getPatient(Long idPaciente, Long idInstitucion) {
         Paciente findPatient = pacienteRepository.findByIdAndInstitucion_Id(idPaciente, idInstitucion)
                 .orElseThrow(() -> new ObjNotFoundException("No se encontro el paciente"));
-        if (!findPatient.getActivo()) {
+        if (!Boolean.TRUE.equals(findPatient.getActivo())) {
             throw new ObjNotFoundException("El participante no se encuentra activo");
         }
         return findPatient;
@@ -51,7 +51,7 @@ public class PacienteService {
     public Paciente getByUUID(String uuid) {
         Paciente findPatient = pacienteRepository.findByUuid(uuid)
                 .orElseThrow(() -> new ObjNotFoundException("No se encontro el paciente"));
-        if (!findPatient.getActivo()) {
+        if (!Boolean.TRUE.equals(findPatient.getActivo())) {
             throw new ObjNotFoundException("El participante no se encuentra activo");
         }
         return findPatient;
@@ -60,7 +60,7 @@ public class PacienteService {
     public Paciente getByUUID(String uuid, Long idInstitucion) {
         Paciente findPatient = pacienteRepository.findByUuidAndInstitucion_Id(uuid, idInstitucion)
                 .orElseThrow(() -> new ObjNotFoundException("No se encontro el paciente"));
-        if (!findPatient.getActivo()) {
+        if (!Boolean.TRUE.equals(findPatient.getActivo())) {
             throw new ObjNotFoundException("El participante no se encuentra activo");
         }
         return findPatient;
@@ -75,7 +75,7 @@ public class PacienteService {
     public Paciente getByFolio(String folio, Long idInstitucion) {
         Paciente findPatient = pacienteRepository.findByFolioAndInstitucion_Id(folio, idInstitucion)
                 .orElseThrow(() -> new ObjNotFoundException("No se encontro el paciente"));
-        if (!findPatient.getActivo()) {
+        if (!Boolean.TRUE.equals(findPatient.getActivo())) {
             throw new ObjNotFoundException("El participante no se encuentra activo");
         }
         return findPatient;
@@ -88,7 +88,7 @@ public class PacienteService {
     public Paciente getByNoConsecutivo(Long noConsecutivo, Long idInstitucion) {
         Paciente findPatient = pacienteRepository.findByNoConsecutivoAndInstitucion_Id(noConsecutivo, idInstitucion)
                 .orElseThrow(() -> new ObjNotFoundException("No se encontro el paciente"));
-        if (!findPatient.getActivo()) {
+        if (!Boolean.TRUE.equals(findPatient.getActivo())) {
             throw new ObjNotFoundException("El participante no se encuentra activo");
         }
         return findPatient;
@@ -236,7 +236,7 @@ public class PacienteService {
     public Paciente getByUUID(String uuid, List<Long> idsInstituciones) {
         Paciente findPatient = pacienteRepository.findByUuidAndInstitucion_IdIn(uuid, idsInstituciones)
                 .orElseThrow(() -> new ObjNotFoundException("No se encontro el paciente"));
-        if (!findPatient.getActivo()) {
+        if (!Boolean.TRUE.equals(findPatient.getActivo())) {
             throw new ObjNotFoundException("El participante no se encuentra activo");
         }
         return findPatient;
@@ -245,7 +245,7 @@ public class PacienteService {
     public Paciente getByFolio(String folio, List<Long> idsInstituciones) {
         Paciente findPatient = pacienteRepository.findByFolioAndInstitucion_IdIn(folio, idsInstituciones)
                 .orElseThrow(() -> new ObjNotFoundException("No se encontro el paciente"));
-        if (!findPatient.getActivo()) {
+        if (!Boolean.TRUE.equals(findPatient.getActivo())) {
             throw new ObjNotFoundException("El participante no se encuentra activo");
         }
         return findPatient;
@@ -268,7 +268,7 @@ public class PacienteService {
     public Paciente getPatient(Long idPaciente, List<Long> idsInstituciones) {
         Paciente findPatient = pacienteRepository.findByIdAndInstitucion_IdIn(idPaciente, idsInstituciones)
                 .orElseThrow(() -> new ObjNotFoundException("No se encontro el paciente"));
-        if (!findPatient.getActivo()) {
+        if (!Boolean.TRUE.equals(findPatient.getActivo())) {
             throw new ObjNotFoundException("El participante no se encuentra activo");
         }
         return findPatient;

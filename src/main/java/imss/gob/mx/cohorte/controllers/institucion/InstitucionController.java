@@ -163,7 +163,7 @@ public class InstitucionController {
     @Operation(summary = "Activar / desactivar institución")
     public ResponseEntity<APIResponse> toggle(@PathVariable Long id) {
         Institucion updated = institucionApplicationService.toggleActivo(id);
-        String msg = updated.getActivo() ? "Institución activada" : "Institución desactivada";
+        String msg = Boolean.TRUE.equals(updated.getActivo()) ? "Institución activada" : "Institución desactivada";
         return ResponseEntity.ok(new APIResponse(msg, InstitucionMapper.toResponseDTO(updated), false, HttpStatus.OK));
     }
 

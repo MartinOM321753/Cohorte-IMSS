@@ -70,7 +70,7 @@ public class TipoService {
     public TipoEstudio getOne(Long id) {
         TipoEstudio tipo = tipoEstudioRepository.findById(id)
                 .orElseThrow(() -> new ObjNotFoundException("No se encontro el tipo de estudio solicitado"));
-        if (!tipo.getActivo()) {
+        if (!Boolean.TRUE.equals(tipo.getActivo())) {
             throw new ObjNotFoundException("El tipo de estudio no se encuentra activo");
         }
         institucionContextService.verificarPertenece(tipo.getInstitucion());

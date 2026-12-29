@@ -40,7 +40,7 @@ class PlantillaRealAPdfTest {
             new BloqueEstudios(), new BloqueExamenes(resolvedor),
             new BloqueLista(resolvedor),
             new EvidenciasReporte(null, null), new ImagenesReporte(null));
-    private final ReportePdfService pdfService = new ReportePdfService();
+    private final ReportePdfService pdfService = new ReportePdfService(new PlaywrightMotorPdf());
 
     @Test
     @DisplayName("Un diseño hecho en el editor se convierte en PDF")

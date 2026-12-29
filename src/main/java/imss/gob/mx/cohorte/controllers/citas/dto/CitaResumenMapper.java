@@ -1,6 +1,8 @@
 package imss.gob.mx.cohorte.controllers.citas.dto;
 
+import imss.gob.mx.cohorte.controllers.fase.dto.FaseResumenDTO;
 import imss.gob.mx.cohorte.modules.cita.Cita;
+import imss.gob.mx.cohorte.modules.fase.Fase;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -30,6 +32,12 @@ public final class CitaResumenMapper {
                     + (p.getApellidoMaterno() != null ? " " + p.getApellidoMaterno() : "")).trim();
         }
 
+        FaseResumenDTO faseDto = null;
+        Fase fase = cita.getFase();
+        if (fase != null) {
+            faseDto = new FaseResumenDTO(fase.getId(), fase.getCodigo(), fase.getNombre());
+        }
+
         return CitaResumenDTO.builder()
                 .citaUuid(cita.getUuid())
                 .pacienteUuid(cita.getPaciente() != null ? cita.getPaciente().getUuid() : null)
@@ -39,6 +47,7 @@ public final class CitaResumenMapper {
                 .profesional(profesional)
                 .institucionUuid(cita.getInstitucion() != null ? cita.getInstitucion().getUuid() : null)
                 .institucionNombre(cita.getInstitucion() != null ? cita.getInstitucion().getNombre() : null)
+                .fase(faseDto)
                 .build();
     }
 

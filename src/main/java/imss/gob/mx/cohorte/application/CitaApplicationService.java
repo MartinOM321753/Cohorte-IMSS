@@ -11,6 +11,7 @@ import imss.gob.mx.cohorte.modules.paciente.Paciente;
 import imss.gob.mx.cohorte.modules.usuarios.user.BeanUser;
 import imss.gob.mx.cohorte.security.institucion.InstitucionContextService;
 import imss.gob.mx.cohorte.services.citas.CitaService;
+import imss.gob.mx.cohorte.services.fase.FaseService;
 import imss.gob.mx.cohorte.utils.Exceptions.exceptions.ObjNotFoundException;
 import imss.gob.mx.cohorte.services.pacientes.PacienteService;
 import imss.gob.mx.cohorte.services.pacientes.ParticipanteAccesoService;
@@ -34,6 +35,7 @@ public class CitaApplicationService {
     private final PacienteService pacienteService;
     private final ParticipanteAccesoService participanteAccesoService;
     private final UserService userService;
+    private final FaseService faseService;
     private final ApplicationEventPublisher eventPublisher;
     private final InstitucionRepository institucionRepository;
     private final InstitucionContextService institucionContextService;
@@ -104,6 +106,9 @@ public class CitaApplicationService {
         cita.setPaciente(paciente);
         cita.setUsuarioAgenda(usuario);
         cita.setInstitucion(institucion);
+        if (cita.getFase() == null) {
+            cita.setFase(faseService.getActivaOrNull());
+        }
         Cita saved = citaService.create(cita);
         eventPublisher.publishEvent(new CitaAgendadaEvent(saved));
         return saved;

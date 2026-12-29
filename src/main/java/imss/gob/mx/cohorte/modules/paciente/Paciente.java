@@ -1,5 +1,6 @@
 package imss.gob.mx.cohorte.modules.paciente;
 
+import imss.gob.mx.cohorte.modules.fase.Fase;
 import imss.gob.mx.cohorte.modules.institucion.Institucion;
 import imss.gob.mx.cohorte.modules.persona.Persona;
 import jakarta.persistence.*;
@@ -61,6 +62,16 @@ public class Paciente {
     @ManyToOne(optional = false)
     @JoinColumn(name = "id_institucion", nullable = false)
     private Institucion institucion;
+
+    /**
+     * Fase en la que ingresó el participante. Se fija al crear al participante
+     * tomando la fase activa en ese momento y no cambia después aunque la fase
+     * activa del sistema avance — es inmutable por diseño, salvo override manual
+     * del administrador. Nullable para compatibilidad con bases existentes.
+     */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_fase_ingreso")
+    private Fase faseIngreso;
 
 
     @PrePersist

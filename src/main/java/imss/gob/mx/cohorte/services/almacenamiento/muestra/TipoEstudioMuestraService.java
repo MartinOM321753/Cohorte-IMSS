@@ -46,7 +46,7 @@ public class TipoEstudioMuestraService {
     @Transactional(readOnly = true)
     public TipoEstudioMuestra getByIdActivo(Long id) {
         TipoEstudioMuestra tipo = getById(id);
-        if (!tipo.getActivo()) {
+        if (!Boolean.TRUE.equals(tipo.getActivo())) {
             throw new ObjNotFoundException("El tipo de estudio de muestra no está activo");
         }
         return tipo;

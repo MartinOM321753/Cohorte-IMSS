@@ -43,7 +43,7 @@ public final class Percentiles {
             BigDecimal base = BigDecimal.valueOf(PERCENTILES[i]);
             if (ancho.signum() == 0) return base;
 
-            BigDecimal pasos = BigDecimal.valueOf(PERCENTILES[i + 1] - PERCENTILES[i]);
+            BigDecimal pasos = BigDecimal.valueOf((long) PERCENTILES[i + 1] - (long) PERCENTILES[i]);
             BigDecimal fraccion = valor.subtract(abajo).divide(ancho, Magnitud.PRECISION);
             return base.add(fraccion.multiply(pasos));
         }

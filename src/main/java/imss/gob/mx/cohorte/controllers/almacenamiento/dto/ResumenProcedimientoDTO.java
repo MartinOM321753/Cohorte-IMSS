@@ -1,5 +1,6 @@
 package imss.gob.mx.cohorte.controllers.almacenamiento.dto;
 
+import imss.gob.mx.cohorte.controllers.fase.dto.FaseResumenDTO;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -21,4 +22,10 @@ public class ResumenProcedimientoDTO {
     private int alicuotas;
     private int almacenadas;
     private int pendientes;
+    /**
+     * Fase a la que pertenece el procedimiento. Todas las muestras de una misma
+     * toma se recolectan a la vez, así que comparten fase; ante una divergencia
+     * administrativa quedaria la mayor por {@code MAX(idFase)}.
+     */
+    private FaseResumenDTO fase;
 }

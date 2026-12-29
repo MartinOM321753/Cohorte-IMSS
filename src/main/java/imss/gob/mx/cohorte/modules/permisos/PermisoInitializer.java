@@ -256,7 +256,11 @@ public class PermisoInitializer {
             // de exportar agregados.
             new String[]{"ANALISIS_ACCEDER", "ANALISIS", "Acceder al modulo de analisis (graficas y agregados del subarbol)"},
             new String[]{"ANALISIS_EXPORTAR", "ANALISIS", "Descargar los agregados que se muestran en pantalla (CSV/XLSX)"},
-            new String[]{"ANALISIS_EXPORTA_CRUDO", "ANALISIS", "Descargar datos a nivel participante (sin supresion k-anonima)"}
+            new String[]{"ANALISIS_EXPORTA_CRUDO", "ANALISIS", "Descargar datos a nivel participante (sin supresion k-anonima)"},
+
+            // ── Fases ──────────────────────────────────────────────────────────
+            new String[]{"FASES_GESTIONAR", "FASES", "Gestionar el catalogo de fases (crear, editar, activar)"},
+            new String[]{"IMPORTAR_HISTORICO", "FASES", "Importar registros historicos con fase distinta a la activa"}
     );
 
     // ── Mapeo de roles → códigos de permisos ──────────────────────────────────
@@ -360,6 +364,14 @@ public class PermisoInitializer {
             "EXPEDIENTE_CUESTIONARIOS", "EXPEDIENTE_VER", "CUESTIONARIOS_AUTOCONTESTAR"
     );
 
+    private static final Set<String> PERMISOS_BOT = Set.of(
+            "PACIENTES_ACCEDER",
+            "CITAS_VER",
+            "CITAS_CREAR",
+            "CITAS_ELIMINAR",
+            "CITAS_CONFIGURACION_VER"
+    );
+
     private static final Map<String, Set<String>> ROL_PERMISOS_MAP = Map.of(
             "ROOT", allPermisoCodes(),
             "ADMINISTRADOR", PERMISOS_ADMINISTRADOR,
@@ -367,7 +379,8 @@ public class PermisoInitializer {
             "MEDICO", PERMISOS_MEDICO,
             "LABORATORISTA", PERMISOS_LABORATORISTA,
             "ENCARGADO", PERMISOS_ENCARGADO,
-            "PACIENTE", PERMISOS_PACIENTE
+            "PACIENTE", PERMISOS_PACIENTE,
+            "BOT", PERMISOS_BOT
     );
 
     // ── Ejecución ─────────────────────────────────────────────────────────────

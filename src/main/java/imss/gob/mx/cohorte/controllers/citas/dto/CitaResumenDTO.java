@@ -1,5 +1,6 @@
 package imss.gob.mx.cohorte.controllers.citas.dto;
 
+import imss.gob.mx.cohorte.controllers.fase.dto.FaseResumenDTO;
 import lombok.Builder;
 import lombok.Data;
 
@@ -18,4 +19,6 @@ public class CitaResumenDTO {
     /** Sede que agendó. Con la atención entre sedes puede no ser la del usuario. */
     private String institucionUuid;
     private String institucionNombre;
+
+    private FaseResumenDTO fase;
 }

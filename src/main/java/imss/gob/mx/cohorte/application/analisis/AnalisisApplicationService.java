@@ -52,6 +52,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.Period;
 import java.time.format.DateTimeParseException;
+import java.util.Collection;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -114,6 +115,8 @@ public class AnalisisApplicationService {
 
         LocalDateTime desde = aInicioDeDia(req.getFiltros() != null ? req.getFiltros().getFechaDesde() : null);
         LocalDateTime hasta = aFinDeDia(req.getFiltros() != null ? req.getFiltros().getFechaHasta() : null);
+        List<Long> idsFase = req.getFiltros() != null ? req.getFiltros().getIdsFase() : null;
+        Collection<Long> idsFaseParam = idsFase != null && !idsFase.isEmpty() ? idsFase : null;
 
         List<SerieAgregadaDTO> series = new ArrayList<>();
         if (instituciones.isEmpty()) return series;
@@ -136,10 +139,10 @@ public class AnalisisApplicationService {
             List<ResultadoProyeccion> filas = switch (metrica.fuente()) {
                 case ESTUDIO_MEDICO -> metrica.origenId() == null ? List.of()
                         : resultadoEstudioRepository.proyeccionPorParametro(
-                                metrica.origenId(), instituciones, desde, hasta);
+                                metrica.origenId(), instituciones, desde, hasta, idsFaseParam);
                 case EXAMEN -> metrica.origenId() == null ? List.of()
                         : deNumerico(resultadoExamenRepository.proyeccionPorExamen(
-                                metrica.origenId(), instituciones, desde, hasta));
+                                metrica.origenId(), instituciones, desde, hasta, idsFaseParam));
                 case SOMATOMETRIA -> deSomatometria(
                         metrica.clave(),
                         somatometriaRepository.proyeccionSomatometria(instituciones, desde, hasta));
@@ -249,22 +252,25 @@ public class AnalisisApplicationService {
 
         LocalDateTime desde = aInicioDeDia(req.getFiltros() != null ? req.getFiltros().getFechaDesde() : null);
         LocalDateTime hasta = aFinDeDia(req.getFiltros() != null ? req.getFiltros().getFechaHasta() : null);
+        List<Long> idsFaseCrudo = req.getFiltros() != null ? req.getFiltros().getIdsFase() : null;
+        Collection<Long> idsFaseParamCrudo = idsFaseCrudo != null && !idsFaseCrudo.isEmpty() ? idsFaseCrudo : null;
 
         Map<Long, String> nombres = new HashMap<>();
         for (Institucion i : institucionRepository.findAllById(instituciones)) nombres.put(i.getId(), i.getNombre());
 
-        List<FilaCruda> filas = recolectarCrudo(metrica, instituciones, desde, hasta, nombres);
+        List<FilaCruda> filas = recolectarCrudo(metrica, instituciones, desde, hasta, idsFaseParamCrudo, nombres);
         return xlsx ? analisisCrudoExportService.aXlsx(metrica.etiqueta(), metrica.unidad(), filas)
                     : analisisCrudoExportService.aCsv(metrica.etiqueta(), metrica.unidad(), filas, separador);
     }
 
     private List<FilaCruda> recolectarCrudo(Metrica metrica, Set<Long> inst,
-                                            LocalDateTime desde, LocalDateTime hasta, Map<Long, String> nombres) {
+                                            LocalDateTime desde, LocalDateTime hasta,
+                                            Collection<Long> idsFaseParam, Map<Long, String> nombres) {
         List<FilaCruda> filas = new ArrayList<>();
         switch (metrica.fuente()) {
             case ESTUDIO_MEDICO -> {
                 if (metrica.origenId() == null) break;
-                for (CrudoProy c : resultadoEstudioRepository.crudoPorParametro(metrica.origenId(), inst, desde, hasta)) {
+                for (CrudoProy c : resultadoEstudioRepository.crudoPorParametro(metrica.origenId(), inst, desde, hasta, idsFaseParam)) {
                     filas.add(filaDe(c, nombres));
                 }
             }
@@ -276,7 +282,7 @@ public class AnalisisApplicationService {
             }
             case EXAMEN -> {
                 if (metrica.origenId() == null) break;
-                for (CrudoNumProy c : resultadoExamenRepository.crudoPorExamen(metrica.origenId(), inst, desde, hasta)) {
+                for (CrudoNumProy c : resultadoExamenRepository.crudoPorExamen(metrica.origenId(), inst, desde, hasta, idsFaseParam)) {
                     filas.add(fila(c.folio(), c.institucionId(), c.sexo(), c.fechaNacimiento(), c.fecha(),
                             c.valor(), null, nombres));
                 }
@@ -296,7 +302,7 @@ public class AnalisisApplicationService {
 
     private FilaCruda filaDe(CrudoProy c, Map<Long, String> nombres) {
         String texto = c.valorTexto() != null ? c.valorTexto()
-                : (c.valorBooleano() != null ? (c.valorBooleano() ? "Sí" : "No") : null);
+                : (c.valorBooleano() != null ? (Boolean.TRUE.equals(c.valorBooleano()) ? "Sí" : "No") : null);
         return fila(c.folio(), c.institucionId(), c.sexo(), c.fechaNacimiento(), c.fecha(),
                 c.valorNumerico(), texto, nombres);
     }
@@ -349,13 +355,16 @@ public class AnalisisApplicationService {
         Map<String, double[]> y = new HashMap<>();
         Map<String, String> grupoPorFolio = new HashMap<>();
 
-        for (FilaCruda fila : recolectarCrudo(mx, instituciones, desde, hasta, nombres)) {
+        List<Long> idsFaseCorr = f.getIdsFase();
+        Collection<Long> idsFaseParamCorr = idsFaseCorr != null && !idsFaseCorr.isEmpty() ? idsFaseCorr : null;
+
+        for (FilaCruda fila : recolectarCrudo(mx, instituciones, desde, hasta, idsFaseParamCorr, nombres)) {
             if (!pasaFiltros(fila, sexosFiltro, f)) continue;
             if (fila.folio() == null || fila.valorNumerico() == null) continue;
             acumular(x, fila.folio(), fila.valorNumerico());
             grupoPorFolio.putIfAbsent(fila.folio(), grupoDeFila(fila, req.getGrupo(), buckets));
         }
-        for (FilaCruda fila : recolectarCrudo(my, instituciones, desde, hasta, nombres)) {
+        for (FilaCruda fila : recolectarCrudo(my, instituciones, desde, hasta, idsFaseParamCorr, nombres)) {
             if (!pasaFiltros(fila, sexosFiltro, f)) continue;
             if (fila.folio() == null || fila.valorNumerico() == null) continue;
             acumular(y, fila.folio(), fila.valorNumerico());
@@ -436,10 +445,12 @@ public class AnalisisApplicationService {
         List<int[]> buckets = parsearRangos(f.getRangosEdad());
         Set<String> sexosFiltro = sexosComoEtiqueta(f.getSexos());
         String gran = req.getGranularidad() != null ? req.getGranularidad() : "MES";
+        List<Long> idsFaseDisp = f.getIdsFase();
+        Collection<Long> idsFaseParamDisp = idsFaseDisp != null && !idsFaseDisp.isEmpty() ? idsFaseDisp : null;
 
         // grupo -> (corte ordenado -> valores)
         LinkedHashMap<String, Map<String, List<Double>>> datos = new LinkedHashMap<>();
-        for (FilaCruda fila : recolectarCrudo(m, instituciones, desde, hasta, nombres)) {
+        for (FilaCruda fila : recolectarCrudo(m, instituciones, desde, hasta, idsFaseParamDisp, nombres)) {
             if (!pasaFiltros(fila, sexosFiltro, f)) continue;
             if (fila.valorNumerico() == null) continue;
             String corte = bucketCorteFecha(fila.fecha(), gran);

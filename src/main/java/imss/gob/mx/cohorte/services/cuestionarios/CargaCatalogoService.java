@@ -73,12 +73,14 @@ public class CargaCatalogoService {
     // Encabezados de la hoja de variables.
     private static final String V_CUESTIONARIO = "CUESTIONARIO";
     private static final String V_CAMPO = "CAMPO";
+    private static final String V_CAMPO_ALIAS = "VARIABLE";
     private static final String V_COLUMNA = "COLUMNA EN EL VOLCADO";
     private static final String V_PREGUNTA = "PREGUNTA";
     private static final String V_TIPO = "TIPO";
     private static final String V_MULTIPLE = "RESPUESTA MULTIPLE";
     private static final String V_RANGO = "RANGO";
     private static final String V_BLOQUE = "BLOQUE";
+    private static final String V_BLOQUE_ALIAS = "SECCION";
     private static final String V_PAGINA = "PAGINA";
 
     // Opcionales. El catalogo que mantienen los investigadores no trae estas tres
@@ -474,13 +476,14 @@ public class CargaCatalogoService {
         plan.tipo = repos.getTipos().uno(idTipo);
 
         int iCuestionario = indice(tablaVariables, V_CUESTIONARIO);
-        int iCampo = exigir(tablaVariables, V_CAMPO, HOJA_VARIABLES);
+        int iCampo = indiceCampo(tablaVariables, HOJA_VARIABLES);
         int iColumna = indice(tablaVariables, V_COLUMNA);
         int iPregunta = indice(tablaVariables, V_PREGUNTA);
         int iTipo = exigir(tablaVariables, V_TIPO, HOJA_VARIABLES);
         int iMultiple = indice(tablaVariables, V_MULTIPLE);
         int iRango = indice(tablaVariables, V_RANGO);
         int iBloque = indice(tablaVariables, V_BLOQUE);
+        if (iBloque < 0) iBloque = indice(tablaVariables, V_BLOQUE_ALIAS);
         int iPagina = indice(tablaVariables, V_PAGINA);
         int iDepende = indice(tablaVariables, V_DEPENDE);
         int iHabilitante = indice(tablaVariables, V_HABILITANTE);
@@ -781,7 +784,7 @@ public class CargaCatalogoService {
      */
     private Map<String, List<OpcionEntrante>> leerOpciones(TablaLeida tabla, String nombreCatalogo) {
         int iCuestionario = indice(tabla, V_CUESTIONARIO);
-        int iCampo = exigir(tabla, V_CAMPO, HOJA_OPCIONES);
+        int iCampo = indiceCampo(tabla, HOJA_OPCIONES);
         int iCodigo = exigir(tabla, O_CODIGO, HOJA_OPCIONES);
         int iValor = indice(tabla, O_VALOR);
 
@@ -895,6 +898,15 @@ public class CargaCatalogoService {
             if (encabezado.equals(NormalizadorAlias.normalizar(tabla.encabezados().get(c)))) return c;
         }
         return -1;
+    }
+
+    private int indiceCampo(TablaLeida tabla, String hoja) {
+        int i = indice(tabla, V_CAMPO);
+        if (i >= 0) return i;
+        i = indice(tabla, V_CAMPO_ALIAS);
+        if (i >= 0) return i;
+        throw new ArchivoInvalidoException("La hoja \"" + hoja
+                + "\" no trae la columna \"" + V_CAMPO + "\" (ni \"" + V_CAMPO_ALIAS + "\").");
     }
 
     private int exigir(TablaLeida tabla, String encabezado, String hoja) {

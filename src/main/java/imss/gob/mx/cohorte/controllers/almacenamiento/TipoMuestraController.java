@@ -96,7 +96,7 @@ public class TipoMuestraController {
     public ResponseEntity<APIResponse> toggle(
             @Parameter(description = "ID del tipo de muestra") @PathVariable Long id) {
         TipoMuestra toggled = tipoMuestraApplicationService.toggleActivo(id);
-        String mensaje = toggled.getActivo() ? "Tipo de muestra activado" : "Tipo de muestra desactivado";
+        String mensaje = Boolean.TRUE.equals(toggled.getActivo()) ? "Tipo de muestra activado" : "Tipo de muestra desactivado";
         return ResponseEntity.ok(new APIResponse(mensaje,
                 TipoMuestraMapper.toResponseDTO(toggled), false, HttpStatus.OK));
     }

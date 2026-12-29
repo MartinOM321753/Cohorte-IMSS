@@ -1,4 +1,5 @@
 package imss.gob.mx.cohorte.controllers.estudios.dto;
+import imss.gob.mx.cohorte.controllers.fase.dto.FaseResumenDTO;
 import lombok.*;
 
 import java.time.LocalDateTime;
@@ -26,6 +27,9 @@ public class EstudioListRequestDTO {
 
     /** false → el participante ya no esta al alcance: el registro se muestra, pero su expediente no se abre. */
     private Boolean pacienteAlcanzable;
+
+    /** Fase a la que pertenece el estudio. */
+    private FaseResumenDTO fase;
 
 
 

@@ -348,7 +348,7 @@ public class InstitucionService {
         BeanUser usuario = userRepository.findByUUID(uuid)
                 .orElseThrow(() -> new ObjNotFoundException("No se encontró el usuario encargado con UUID: " + uuid));
 
-        if (!usuario.getActivo()) {
+        if (!Boolean.TRUE.equals(usuario.getActivo())) {
             throw new ValidationException("El usuario seleccionado como encargado está inactivo.");
         }
 

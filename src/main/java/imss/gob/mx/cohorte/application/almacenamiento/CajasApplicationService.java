@@ -93,7 +93,7 @@ public class CajasApplicationService {
     public CajaCriogenica createCaja(CajaCriogenica caja, Long idPosicionPiso, Long idTipoMuestraRecomendado) {
         if (idPosicionPiso != null) {
             PosicionPiso posicion = getPosicionPisoPropia(idPosicionPiso);
-            if (posicion.getOcupada()) {
+            if (Boolean.TRUE.equals(posicion.getOcupada())) {
                 throw new ObjConflictException("La posición de piso ya está ocupada");
             }
             caja.setPosicionPiso(posicion);
@@ -121,7 +121,7 @@ public class CajasApplicationService {
             if (!idPosicionNueva.equals(idPosicionActual)) {
                 // Mover a una posición diferente
                 PosicionPiso nuevaPos = getPosicionPisoPropia(idPosicionNueva);
-                if (nuevaPos.getOcupada()) {
+                if (Boolean.TRUE.equals(nuevaPos.getOcupada())) {
                     throw new ObjConflictException("La posición de piso destino ya está ocupada");
                 }
                 if (idPosicionActual != null) {

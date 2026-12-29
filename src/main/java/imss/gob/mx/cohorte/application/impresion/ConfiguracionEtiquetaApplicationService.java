@@ -10,6 +10,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+
 public class ConfiguracionEtiquetaApplicationService {
 
     private final ConfiguracionEtiquetaService service;

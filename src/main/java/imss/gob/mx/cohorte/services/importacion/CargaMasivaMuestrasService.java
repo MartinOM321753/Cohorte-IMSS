@@ -19,10 +19,12 @@ import imss.gob.mx.cohorte.modules.paciente.Paciente;
 import imss.gob.mx.cohorte.modules.paciente.PacienteRepository;
 import imss.gob.mx.cohorte.modules.usuarios.user.BeanUser;
 import imss.gob.mx.cohorte.security.institucion.InstitucionContextService;
+import imss.gob.mx.cohorte.modules.fase.Fase;
 import imss.gob.mx.cohorte.services.almacenamiento.muestra.EtiquetaMuestra;
 import imss.gob.mx.cohorte.services.almacenamiento.muestra.HistorialCambioMuestraService;
 import imss.gob.mx.cohorte.services.almacenamiento.muestra.PlanificadorAlicuotas;
 import imss.gob.mx.cohorte.services.almacenamiento.muestra.TipoMuestraService;
+import imss.gob.mx.cohorte.services.fase.FaseService;
 import imss.gob.mx.cohorte.services.importacion.ColumnaMuestra.Emparejado;
 import imss.gob.mx.cohorte.services.importacion.ConversorValor.ValorNoValidoException;
 import imss.gob.mx.cohorte.services.importacion.NormalizadorFecha.FechaNoReconocidaException;
@@ -94,8 +96,11 @@ public class CargaMasivaMuestrasService {
     private final InstitucionContextService institucionContextService;
     private final HistorialCambioMuestraService historialService;
     private final imss.gob.mx.cohorte.modules.almacenamiento.lote.LoteRepository loteRepository;
+    private final FaseService faseService;
 
     private static final DateTimeFormatter SALIDA = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm");
+
+
 
     // ── Entradas ─────────────────────────────────────────────────────────────
 
@@ -260,6 +265,8 @@ public class CargaMasivaMuestrasService {
         // fila: leerlo distinto en dos filas es lo que mueve muestras de mes sin
         // que nadie lo note.
         NormalizadorFecha.Interpretacion interpretacion = interpretarFechas(tabla, emparejado);
+        NormalizadorFecha.Orden ordenFechas = interpretacion != null
+                ? interpretacion.orden() : NormalizadorFecha.Orden.DIA_MES;
 
         Map<String, Paciente> porFolio = resolverParticipantes(tabla, emparejado.indiceDe(ColumnaMuestra.FOLIO));
         Catalogo catalogo = cargarCatalogo();
@@ -274,7 +281,7 @@ public class CargaMasivaMuestrasService {
         List<FilaResuelta> resueltas = new ArrayList<>(tabla.totalFilas());
         for (int i = 0; i < tabla.filas().size(); i++) {
             resueltas.add(resolverFila(tabla.filas().get(i), tabla.numerosDeFila().get(i),
-                    emparejado, porFolio, catalogo, cajas, interpretacion.orden(), porOmision,
+                    emparejado, porFolio, catalogo, cajas, ordenFechas, porOmision,
                     huecosDelArchivo, vialesDelArchivo));
         }
 
@@ -692,12 +699,14 @@ public class CargaMasivaMuestrasService {
                 }
             }
 
+            Fase faseActiva = faseService.getActivaOrNull();
             Muestra padre = new Muestra();
             padre.setEtiqueta(lote.etiquetaPadre);
             padre.setPaciente(lote.paciente);
             padre.setUsuarioRecolecta(usuario);
             padre.setInstitucion(miInstitucion);
             padre.setInstitucionActual(miInstitucion);
+            padre.setFase(faseActiva);
             padre.setTipoMuestra(lote.tipo);
             padre.setTuboMuestra(lote.tubo);
             padre.setNumeroLote(lote.numeroLote);
@@ -755,6 +764,7 @@ public class CargaMasivaMuestrasService {
                 alicuota.setUsuarioRecolecta(usuario);
                 alicuota.setInstitucion(miInstitucion);
                 alicuota.setInstitucionActual(miInstitucion);
+                alicuota.setFase(faseActiva);
                 alicuota.setTipoMuestra(lote.tipo);
                 alicuota.setTuboMuestra(lote.tubo);
                 alicuota.setMuestraPadre(padre);

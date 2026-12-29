@@ -2,6 +2,7 @@ package imss.gob.mx.cohorte.controllers.examenes.dto;
 
 import imss.gob.mx.cohorte.controllers.DTO.PacienteResumenDTO;
 import imss.gob.mx.cohorte.controllers.DTO.UsuarioResumenDTO;
+import imss.gob.mx.cohorte.controllers.fase.dto.FaseMapper;
 import imss.gob.mx.cohorte.controllers.pacientes.dto.PacienteMapper;
 import imss.gob.mx.cohorte.controllers.users.dto.UserMapper;
 import imss.gob.mx.cohorte.modules.examenes.Examen;
@@ -48,6 +49,7 @@ public class ResultadoExamenMapper {
             .usuarioRegistro(usuarioDTO)
             .examen(examenDTO)
             .dentroDeRango(dentroDeRango)
+            .fase(FaseMapper.toResumenDTO(r.getFase()))
             .build();
     }
 

@@ -137,7 +137,7 @@ public class PosicionCajaService {
     public void ocuparPosicion(Long idPosicion) {
         PosicionCaja pos = posicionCajaRepository.findById(idPosicion)
                 .orElseThrow(() -> new ObjNotFoundException("No se encontró la posición de caja con id: " + idPosicion));
-        if (pos.getOcupada()) {
+        if (Boolean.TRUE.equals(pos.getOcupada())) {
             throw new imss.gob.mx.cohorte.utils.Exceptions.exceptions.ObjConflictException(
                     "La posición de caja ya está ocupada.");
         }

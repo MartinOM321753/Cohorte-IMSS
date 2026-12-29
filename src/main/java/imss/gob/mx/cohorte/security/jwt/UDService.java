@@ -30,7 +30,7 @@ public class UDService implements UserDetailsService {
         BeanUser found = userRepository.findByUUID(username)
                 .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado: " + username));
 
-        if (!found.getActivo()) {
+        if (!Boolean.TRUE.equals(found.getActivo())) {
             throw new UsernameNotFoundException("Usuario inactivo: " + username);
         }
 

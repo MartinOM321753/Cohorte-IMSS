@@ -30,7 +30,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class ReporteEstudioHtmlServiceTest {
 
     private final ReporteEstudioHtmlService html = new ReporteEstudioHtmlService();
-    private final ReportePdfService pdf = new ReportePdfService();
+    private final ReportePdfService pdf = new ReportePdfService(new PlaywrightMotorPdf());
 
     // ── Armado del escenario ─────────────────────────────────────────────────
 

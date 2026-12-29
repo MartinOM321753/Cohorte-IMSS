@@ -103,7 +103,7 @@ public class UserController {
             @RequestParam(value = "buscar", required = false) String buscar) {
         Page<BeanUser> usuarios = userApplicationService.buscarPaginado(buscar, pageable);
         List<BeanUser> content = hideRootUsers(usuarios.getContent(), auth);
-        long rootDelta = usuarios.getContent().size() - content.size();
+        long rootDelta = (long) usuarios.getContent().size() - content.size();
         Map<String, Object> body = Map.of(
             "content", UserMapper.toResponseDTOList(content),
             "page", usuarios.getNumber(),

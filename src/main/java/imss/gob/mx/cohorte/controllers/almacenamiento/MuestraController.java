@@ -196,6 +196,12 @@ public class  MuestraController {
                 .alicuotas(((Number) r[8]).intValue())
                 .almacenadas(((Number) r[9]).intValue())
                 .pendientes(((Number) r[10]).intValue())
+                .fase(r[11] != null
+                        ? new imss.gob.mx.cohorte.controllers.fase.dto.FaseResumenDTO(
+                                ((Number) r[11]).longValue(),
+                                (String) r[12],
+                                (String) r[13])
+                        : null)
                 .build()
         ).toList();
 

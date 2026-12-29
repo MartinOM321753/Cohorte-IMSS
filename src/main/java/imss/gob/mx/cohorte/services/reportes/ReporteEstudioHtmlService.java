@@ -185,7 +185,7 @@ public class ReporteEstudioHtmlService {
             return v == Math.floor(v) && !Double.isInfinite(v)
                     ? String.valueOf((long) v) : String.valueOf(v);
         }
-        if (r.getValorBooleano() != null) return r.getValorBooleano() ? "Sí" : "No";
+        if (r.getValorBooleano() != null) return Boolean.TRUE.equals(r.getValorBooleano()) ? "Sí" : "No";
         return r.getValorTexto() != null ? r.getValorTexto() : "";
     }
 

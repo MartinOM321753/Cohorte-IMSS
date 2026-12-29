@@ -56,10 +56,11 @@ public class ProtocoloController {
     }
 
     @PostMapping
-    @Operation(summary = "Crear protocolo")
+    @Operation(summary = "Crear protocolo",
+            description = "Crea un protocolo. idFase es opcional: si no viene, se asigna la fase activa; con idFase se puede crear un protocolo destinado a cargar muestras históricas de una fase anterior.")
     public ResponseEntity<APIResponse> create(@Validated @RequestBody ProtocoloRequestDTO dto) {
         Protocolo p = ProtocoloMapper.toEntity(dto);
-        Protocolo saved = protocoloApplicationService.create(p, dto.getIdTipoOrigen());
+        Protocolo saved = protocoloApplicationService.create(p, dto.getIdTipoOrigen(), dto.getIdFase());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new APIResponse("Protocolo creado",
                         ProtocoloMapper.toResponseDTO(saved), false, HttpStatus.CREATED));
@@ -81,7 +82,7 @@ public class ProtocoloController {
     public ResponseEntity<APIResponse> toggle(
             @Parameter(description = "ID del protocolo") @PathVariable Long id) {
         Protocolo toggled = protocoloApplicationService.toggleActivo(id);
-        String mensaje = toggled.getActivo() ? "Protocolo activado" : "Protocolo desactivado";
+        String mensaje = Boolean.TRUE.equals(toggled.getActivo()) ? "Protocolo activado" : "Protocolo desactivado";
         return ResponseEntity.ok(new APIResponse(mensaje,
                 ProtocoloMapper.toResponseDTO(toggled), false, HttpStatus.OK));
     }

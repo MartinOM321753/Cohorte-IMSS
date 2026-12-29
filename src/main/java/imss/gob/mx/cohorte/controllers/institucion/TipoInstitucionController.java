@@ -73,7 +73,7 @@ public class TipoInstitucionController {
     public ResponseEntity<APIResponse> toggle(
             @Parameter(description = "ID del tipo", required = true) @PathVariable Long id) {
         TipoInstitucion updated = service.toggleActivo(id);
-        String msg = updated.getActivo() ? "Tipo de institución activado" : "Tipo de institución desactivado";
+        String msg = Boolean.TRUE.equals(updated.getActivo()) ? "Tipo de institución activado" : "Tipo de institución desactivado";
         return ResponseEntity.ok(new APIResponse(msg, updated, false, HttpStatus.OK));
     }
 }

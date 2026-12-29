@@ -2,6 +2,7 @@ package imss.gob.mx.cohorte.controllers.estudios.dto;
 
 import imss.gob.mx.cohorte.controllers.DTO.PacienteResumenDTO;
 import imss.gob.mx.cohorte.controllers.DTO.UsuarioResumenDTO;
+import imss.gob.mx.cohorte.controllers.fase.dto.FaseMapper;
 import imss.gob.mx.cohorte.controllers.pacientes.dto.PacienteMapper;
 import imss.gob.mx.cohorte.controllers.users.dto.UserMapper;
 import imss.gob.mx.cohorte.modules.estudios.EstudioMedico;
@@ -127,6 +128,7 @@ public class EstudioMapper {
                 .resultados(resultadosDTO)
                 .institucionUuid(e.getInstitucion() != null ? e.getInstitucion().getUuid() : null)
                 .institucionNombre(e.getInstitucion() != null ? e.getInstitucion().getNombre() : null)
+                .fase(FaseMapper.toResumenDTO(e.getFase()))
                 .build();
     }
 
@@ -155,6 +157,7 @@ public class EstudioMapper {
                 .cantidadAdjuntos(numAdjuntos)
                 .institucionId(e.getInstitucion() != null ? e.getInstitucion().getId() : null)
                 .institucionNombre(e.getInstitucion() != null ? e.getInstitucion().getNombre() : null)
+                .fase(FaseMapper.toResumenDTO(e.getFase()))
                 .build();
     }
 
