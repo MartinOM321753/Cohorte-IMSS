@@ -74,7 +74,7 @@ public class FaseInitializer implements CommandLineRunner {
             .setParameter("id", idF4).executeUpdate();
 
         int citas = em.createNativeQuery(
-            "UPDATE Cita SET id_fase = :id WHERE id_fase IS NULL OR id_fase = 0")
+            "UPDATE cita SET id_fase = :id WHERE id_fase IS NULL OR id_fase = 0")
             .setParameter("id", idF4).executeUpdate();
 
         int total = pacientes + muestras + estudios + resultados + protocolos + citas;

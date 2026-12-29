@@ -21,6 +21,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libatspi2.0-0t64 libx11-6 libxcomposite1 libxdamage1 \
     libxext6 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 \
     libcairo2 libasound2t64 libxshmfence1 fonts-liberation \
+    libxcursor1 libgtk-3-0t64 libpangocairo-1.0-0 \
+    libcairo-gobject2 libgdk-pixbuf-2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
