@@ -364,6 +364,14 @@ public class PermisoInitializer {
             "EXPEDIENTE_CUESTIONARIOS", "EXPEDIENTE_VER", "CUESTIONARIOS_AUTOCONTESTAR"
     );
 
+    private static final Set<String> PERMISOS_BOT = Set.of(
+            "PACIENTES_ACCEDER",
+            "CITAS_VER",
+            "CITAS_CREAR",
+            "CITAS_ELIMINAR",
+            "CITAS_CONFIGURACION_VER"
+    );
+
     private static final Map<String, Set<String>> ROL_PERMISOS_MAP = Map.of(
             "ROOT", allPermisoCodes(),
             "ADMINISTRADOR", PERMISOS_ADMINISTRADOR,
@@ -371,7 +379,8 @@ public class PermisoInitializer {
             "MEDICO", PERMISOS_MEDICO,
             "LABORATORISTA", PERMISOS_LABORATORISTA,
             "ENCARGADO", PERMISOS_ENCARGADO,
-            "PACIENTE", PERMISOS_PACIENTE
+            "PACIENTE", PERMISOS_PACIENTE,
+            "BOT", PERMISOS_BOT
     );
 
     // ── Ejecución ─────────────────────────────────────────────────────────────

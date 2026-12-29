@@ -13,6 +13,7 @@ import imss.gob.mx.cohorte.modules.usuarios.role.RoleRepository;
 import imss.gob.mx.cohorte.modules.usuarios.user.BeanUser;
 import imss.gob.mx.cohorte.modules.usuarios.user.UserRepository;
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -24,12 +25,14 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+@Slf4j
 @Configuration
 @AllArgsConstructor
 public class InitialConfig implements CommandLineRunner {
 
     private static final String ADMIN_DEFAULT_PASSWORD_ENV = "ADMIN_DEFAULT_PASSWORD";
     private static final String ADMIN_DEFAULT_PASSWORD_FALLBACK = "Ch4ng3M3!2026";
+    private static final String BOT_USERNAME = "bot-whatsapp";
 
     private final RoleRepository roleRepository;
     private final UserRepository userRepository;
@@ -49,7 +52,10 @@ public class InitialConfig implements CommandLineRunner {
         ensureRole("LABORATORISTA");
         ensureRole("ENCARGADO");
 
+        Role rolBot = ensureRole("BOT");
         Institucion institucionRaiz = ensureInstitucionRaiz();
+
+        ensureBotUser(rolBot, institucionRaiz);
 
         java.util.Optional<BeanUser> existing = userRepository.findByUsername("admin");
         if (existing.isPresent()) {
@@ -117,6 +123,49 @@ public class InitialConfig implements CommandLineRunner {
             ur.setFechaAsignacion(LocalDateTime.now());
             usuarioRolRepository.save(ur);
         }
+    }
+
+    private void ensureBotUser(Role rolBot, Institucion institucion) {
+        if (userRepository.findByUsername(BOT_USERNAME).isPresent()) {
+            return;
+        }
+
+        String randomPassword = UUID.randomUUID().toString();
+
+        Persona persona = new Persona();
+        persona.setNombre("Bot");
+        persona.setApellidoPaterno("WhatsApp");
+        persona.setApellidoMaterno("Sistema");
+        persona.setFechaNacimiento(LocalDate.of(2000, 1, 1));
+        persona.setSexo(Persona.Sexo.M);
+        persona.setTelefono("0000000000");
+        persona.setEmail("bot@cohorte.local");
+        persona.setFechaRegistro(LocalDateTime.now());
+        persona.setFechaActualizacion(LocalDateTime.now());
+        persona = personaRepository.save(persona);
+
+        BeanUser bot = new BeanUser();
+        bot.setUsername(BOT_USERNAME);
+        bot.setPassword(passwordEncoder.encode(randomPassword));
+        bot.setActivo(true);
+        bot.setRol(rolBot);
+        bot.setInstitucion(institucion);
+        bot.setPersona(persona);
+        bot.setFechaCreacion(LocalDateTime.now());
+        bot.setFechaActualizacion(LocalDateTime.now());
+        BeanUser saved = userRepository.save(bot);
+
+        UsuarioRol ur = new UsuarioRol();
+        ur.setUsuario(saved);
+        ur.setRol(rolBot);
+        ur.setFechaAsignacion(LocalDateTime.now());
+        usuarioRolRepository.save(ur);
+
+        log.info("╔══════════════════════════════════════════════════════════════════╗");
+        log.info("║  Usuario bot-whatsapp creado con contrasena temporal:            ║");
+        log.info("║  {}  ║", randomPassword);
+        log.info("║  Cambiela desde el panel ROOT y actualice BOT_PASSWORD en .env   ║");
+        log.info("╚══════════════════════════════════════════════════════════════════╝");
     }
 
     private Role ensureRole(String roleName) {
