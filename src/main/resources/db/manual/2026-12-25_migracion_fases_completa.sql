@@ -104,8 +104,8 @@ SET @d = IF(@c = 0, 'ALTER TABLE protocolo ADD COLUMN id_fase BIGINT NULL', 'SEL
 PREPARE s FROM @d; EXECUTE s; DEALLOCATE PREPARE s;
 
 SET @c := (SELECT COUNT(*) FROM information_schema.COLUMNS
-  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Cita' AND COLUMN_NAME = 'id_fase');
-SET @d = IF(@c = 0, 'ALTER TABLE Cita ADD COLUMN id_fase BIGINT NULL', 'SELECT 1');
+  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'cita' AND COLUMN_NAME = 'id_fase');
+SET @d = IF(@c = 0, 'ALTER TABLE cita ADD COLUMN id_fase BIGINT NULL', 'SELECT 1');
 PREPARE s FROM @d; EXECUTE s; DEALLOCATE PREPARE s;
 
 -- =======================================================================
@@ -196,7 +196,7 @@ UPDATE muestra              SET id_fase              = @id_f4 WHERE id_fase IS N
 UPDATE estudio_medico       SET id_fase              = @id_f4 WHERE id_fase IS NULL OR id_fase = 0;
 UPDATE resultado_examen     SET id_fase              = @id_f4 WHERE id_fase IS NULL OR id_fase = 0;
 UPDATE protocolo            SET id_fase              = @id_f4 WHERE id_fase IS NULL OR id_fase = 0;
-UPDATE Cita                 SET id_fase              = @id_f4 WHERE id_fase IS NULL OR id_fase = 0;
+UPDATE cita                 SET id_fase              = @id_f4 WHERE id_fase IS NULL OR id_fase = 0;
 
 -- =======================================================================
 -- 6. FK E INDICES (solo si no existen)
@@ -253,13 +253,13 @@ SET @d = IF(@ix = 0, 'ALTER TABLE protocolo ADD INDEX ix_protocolo_fase (id_fase
 PREPARE s FROM @d; EXECUTE s; DEALLOCATE PREPARE s;
 
 SET @fk := (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS
-  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Cita' AND CONSTRAINT_NAME = 'fk_cita_fase');
-SET @d = IF(@fk = 0, 'ALTER TABLE Cita ADD CONSTRAINT fk_cita_fase FOREIGN KEY (id_fase) REFERENCES fase(id_fase)', 'SELECT 1');
+  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'cita' AND CONSTRAINT_NAME = 'fk_cita_fase');
+SET @d = IF(@fk = 0, 'ALTER TABLE cita ADD CONSTRAINT fk_cita_fase FOREIGN KEY (id_fase) REFERENCES fase(id_fase)', 'SELECT 1');
 PREPARE s FROM @d; EXECUTE s; DEALLOCATE PREPARE s;
 
 SET @ix := (SELECT COUNT(*) FROM information_schema.STATISTICS
-  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Cita' AND INDEX_NAME = 'ix_cita_fase');
-SET @d = IF(@ix = 0, 'ALTER TABLE Cita ADD INDEX ix_cita_fase (id_fase)', 'SELECT 1');
+  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'cita' AND INDEX_NAME = 'ix_cita_fase');
+SET @d = IF(@ix = 0, 'ALTER TABLE cita ADD INDEX ix_cita_fase (id_fase)', 'SELECT 1');
 PREPARE s FROM @d; EXECUTE s; DEALLOCATE PREPARE s;
 
 -- =======================================================================
